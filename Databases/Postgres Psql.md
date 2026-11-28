@@ -18,3 +18,7 @@ Use `\dn` to list schemas.
 ### List roles
 
 Use `\du` to list roles.
+
+### List installed extensions
+
+Use `\dx` to list installed extensions.

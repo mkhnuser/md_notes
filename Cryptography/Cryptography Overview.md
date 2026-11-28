@@ -15,6 +15,7 @@ Objectives of cryptography are:
 * Integrity:
 
       How does one ensure that the message has not been tempered with?
+      Understand: even if something is encrypted, it still be usefully altered.
 
 ## Alice, Bob, and Eve
 

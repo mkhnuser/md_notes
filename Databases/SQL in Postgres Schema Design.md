@@ -27,6 +27,10 @@ A UUID has the following advantages over a plain sequential id:
       Since you can insert records into multiple shards
       without relying on a central sequencing authority.
 
+### UUIDv7
+
+Consider the usage of UUIDv7 so that a column can be indexed.
+
 ## Normalization
 
 Normalization allows you to reduce data redundancy within a table.

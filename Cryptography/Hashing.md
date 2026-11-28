@@ -45,7 +45,7 @@ extend the requirements imposed by plain hash functions as follows:
 * Collision resistance:
 
       A good cryptographic hash function follows an avalanche property:
-      ideally, for a small input change, at least 50% of output bits have to changed.
+      ideally, for a small input change, around 50% of output bits have to changed.
 
 See "Practical Cryptography in Python", Chapter 2, Hashing.
 
