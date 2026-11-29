@@ -15,7 +15,10 @@ Objectives of cryptography are:
 * Integrity:
 
       How does one ensure that the message has not been tempered with?
-      Understand: even if something is encrypted, it still be usefully altered.
+
+      Understand:
+      even if something is encrypted, it can still be usefully altered by an attacker.
+      An example of a possible attack: a cut-and-paste attack on an AES ECB mode.
 
 ## Alice, Bob, and Eve
 

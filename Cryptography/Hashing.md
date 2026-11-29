@@ -44,9 +44,6 @@ extend the requirements imposed by plain hash functions as follows:
 
 * Collision resistance:
 
-      A good cryptographic hash function follows an avalanche property:
-      ideally, for a small input change, around 50% of output bits have to changed.
-
 See "Practical Cryptography in Python", Chapter 2, Hashing.
 
 ## MD5
@@ -69,6 +66,11 @@ SHA256 algorithm produces an integer which occupies 32 bytes or 256 bits of RAM.
 SHA256 is the recommended default for hashing, though sometimes a KDF has to be used.
 
 See "Practical Cryptography in Python", Chapter 2, Hashing.
+
+## The avalanche property
+
+A good cryptographic hash function follows the avalanche property:
+ideally, for a small input change, around 50% of output bits have to be altered.
 
 ## Salt
 
