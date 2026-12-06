@@ -1,5 +1,9 @@
 # SQLAlchemy
 
+## Overview
+
+https://www.youtube.com/watch?v=nt5sSr1A_qw
+
 ## naming_conventions
 
 Use naming_conventions while working with SQLAlchemy.

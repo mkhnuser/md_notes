@@ -6,17 +6,15 @@ Below is the blob of important but random notes.
 
 ## Blob
 
-To learn differential geometry,
-first read "Introduction to Manifolds" and then "Differential Geometry".
+To learn differential geometry, read "Introduction to Manifolds" and then "Differential Geometry".
 For Chemistry, read "Chemistry The Central Science".
-"Principles of neuroscience".
-
-Read SICP while you are doing JS.
 
 Latency: Reduce delay in software systems by Pekka Enberg (Author).
 https://frontendmasters.com/courses/realtime/
 https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design - A great resource on modern micro services best practices.
+
 h5bp - default nginx configuration.
+Software Security for Developers: With examples in Java and Spring 
 
 
 https://frontendmasters.com/courses/c-fundamentals/why-c-is-popular/
@@ -28,14 +26,10 @@ https://www.youtube.com/watch?v=2pcm7ICRJKU - Solana Bootcamp.
 
 https://frontendmasters.com/courses/rust/
 https://frontendmasters.com/learn/browser-apis/
+Web API Cookbook: Level Up Your JavaScript Applications 1st Edition.
 https://frontendmasters.com/courses/mongodb/
-https://www.youtube.com/watch?v=4-0GTazM5rY&t=1746s - C programming language quick start.
+
 Tiny C projects - a book on the C programming language.
-Build typing asteroids game to practice C programming.
-
-
-Overall, examine web api course.
-https://frontendmasters.com/courses/web-auth-apis/
 
 https://frontendmasters.com/courses/mcp/
 https://frontendmasters.com/courses/vite/
@@ -44,24 +38,9 @@ https://frontendmasters.com/courses/web-audio/
 https://frontendmasters.com/courses/vanilla-js-go/
 
 
-
-Learn C the Hard Way: Practical Exercises on the Computational Subjects You Keep Avoiding (Like C) (Zed Shaw's Hard Way Series) 1st Edition
-by Zed Shaw (Author)
-
-
 https://www.youtube.com/playlist?list=PL3BR09unfgchRxdDws74aY4mlSk9eYGEs - C course.
-https://www.youtube.com/watch?v=3S93uq63zlg&list=PLthfp5exSWEp5OGCCuPGu7Rj-SkTSKMv4&index=13 - Computer Networks course.
 OSSU online curriculum contains a guided learning on Operating Systems: Three Easy Pieces, and Computer Networks.
-https://ops-class.org/slides/2017-02-10-forksynch/ - Operating Systems course.
-Computer Science Center YT channel has lectures on Concurrent Programming.
 Build your own X github is also an interesting repo.
-
-Cybersecurity Ops with bash: Attack, Defend, and Analyze from the Command Line 1st Edition.
-Designing Distributed Systems: Patterns and Paradigms for Scalable, Reliable Systems Using Kubernetes 2nd Edition.
-Web API Cookbook: Level Up Your JavaScript Applications 1st Edition.
-
-https://workos.com/blog/python-authentication-guide-2026 - auth deep dive.
-https://www.youtube.com/watch?v=Sx9zG7wa4FA&t=10383s - bash course.
 
 The Art of Multiprocessor Programming 2nd Edition.
 Advanced Programming in the UNIX Environment, 3rd Edition.
@@ -118,8 +97,8 @@ Deep Learning.
 Foundational LLM Knowledge.
 Computer Networks.
 
-Михеенко >> Техно Хаос
-Михеенко >> Широкие Очерки
+Михеенко >> Техно Очерки
+Михеенко >> Широкие Истории
 
 250 - Патрон;
 500 - Патрон+;
@@ -137,14 +116,21 @@ master.dev Plan:
 * Intro;
 * CSS on master.dev + CSS on Udemy;
 * JS + JS on Udemy + the JS book.
+* TypeScript + the TypeScript book.
 * React + React on Udemy + the React book.
 * NodeJS + the NodeJS book.
-* TypeScript + the TypeScript book.
-
-boot.dev: use Go path.
 
 SQL: 10 опасных ошибок
-Рассказать про COUNT(*), etc.
+
+Проектируем HTTP REST API: сущности, версионирование, защита
+Гексагональная архитектура: Hexagonal, Repository, Unit of Work
+Отказоустойчивая архитектура: Retries, Circuit Breaker, Backpressure
+Безопасность веб-приложений: SOP, CORS, CSP, sanitization
+
+Хеширование: пароли, SHA256, argon2id, соль
+Симметричное шифрование: AES, ключи, файлы
+Ассиметричное шифрование: RSA, ...
+Подключаем TLS-сертификат: nginx, CA, HTTP
 
 PostgreSQL: архитектура, WAL, Shared Buffers
 PostgreSQL: транзакции, ACID, MVCC, изоляция, блокировки
@@ -157,3 +143,5 @@ PostgreSQL: JSON, hstore, расширения
 Математика: множества, функции, отношения
 Математика: индукция и рекурсия
 Математика: комбинаторика, графы и FSM
+
+Python, JavaScript, TypeScript, C, Rust, Bash.
