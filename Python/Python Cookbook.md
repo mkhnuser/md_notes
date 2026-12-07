@@ -152,7 +152,7 @@ or to calculate an attribute on demand.
 Wrapping something up in a `@property` decorator in expensive in terms of access time.
 When you find yourself copying and pasting `@property`, consider using descriptors.
 
-## Recipe 8.9
+### Recipe 8.9
 
 Provides a wonderful motivation for descriptor usage.
 
