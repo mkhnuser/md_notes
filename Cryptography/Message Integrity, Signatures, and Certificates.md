@@ -64,3 +64,64 @@ See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures
 CBC MAC is another mechanism for MAC generation.
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
+
+## RSA Digital Signatures
+
+Suppose a message is given.
+Then digital signatures are used to prove integrity and authenticity.
+
+To sign a message with RSA private / public key pair, follow this routine:
+
+1. Generate RSA private / public key.
+2. Send the public key to all communication parties.
+3. Obtain a message you want to digitally sign.
+4. Compute a message hash H of the message.
+5. Encrypt the hash H with a private key.
+6. Send the message and the encrypted hash to all communication parties.
+
+So, the encrypted hash H is a signature of the data.
+
+To verify the signature upon a message arrival:
+
+1. Decrypt the hash H with a public key.
+
+        If the decryption is successful, this proves authenticity,
+        that is the message was sent by a party who holds a private key,
+        however the second step is needed to fully verify the signature.
+
+2. Compute the messages hash and compare it with the obtained hash H.
+
+        This way, integrity is proved.
+
+Important:
+observe that a private key is used for signing in this case, unlike in the encryption scheme.
+
+See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
+
+## RSA Encryption vs RSA Digital Signatures
+
+"Practical Cryptography in Python" provides a wonderful summary:
+
+        Encryption with the RSA public key keeps the message confidential:
+        only the private key owner can read it.
+
+        Encrypting with the RSA private key proves authenticity:
+        only the owner could have authored it.
+
+See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
+
+## Should you first encrypt and then digitally sign or vice versa?
+
+One should sign a plaintext document, but not a ciphertext.
+
+See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
+
+## MAC vs Digital Signature
+
+# TODO.
+
+
+# TODO:
+This system is great, but it has a couple of important flaws. First of all, how does the
+world know that the RSA public key really belongs to the EA (and is not a fake from the
+WA, for example)? This is a critically important question and we’ll get to it a bit later.

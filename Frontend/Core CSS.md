@@ -31,10 +31,10 @@ If you've got multiple selectors with the same specificity, the last one applies
 * `:` for classes;
 * `::` for elements;
 
-To style links, remember this mnemonic: **L**o**V**e **F**ears **HA**te: a:link, a:visited, a:focus, a:hover, a:active.
+To style links, remember this mnemonic: **L**o**V**e **F**ears **HA**te:
+a:link, a:visited, a:focus, a:hover, a:active.
 
-By the way, hover pseudo-class does not work on mobile devices!
-Use it only for some optional styling.
+Hover pseudo-class does not work on mobile devices, so use it only for some optional styling.
 
 ## CSS Units
 
@@ -42,7 +42,7 @@ Here is a rough recommendation for choosing CSS units:
 
 * Use `%` or `vh`, `vw` for width and height;
 * Use `ch` to limit the length of paragraphs on your page.
-* Use `rem` and `em` for margins and paddings and font sizes; or `px` as a last resort.
+* Use `rem` and `em` for margins, paddings, and font sizes. Use `px` as a last resort.
 * Use `px` for shadows.
 
 Usually, `16px` is the default font size. You can adjust it by using:
@@ -64,8 +64,8 @@ Here are three possible values for `display` property:
 `inline` elements only occupy the width and height of their content.
 Only horizontal margin applies to inline elements.
 
-`inline-block` elements don't go to a new line, compared to block elements,
-but can have width and height.
+`inline-block` elements don't go to a new line,
+compared to `block` elements, but can have `width` and `height` set.
 
 ## Box Model
 
@@ -75,62 +75,64 @@ Some examples of margins:
 
 * margin: top right bottom left;
 * margin: vertical horizontal;
-* margin: 2rem auto; (centers horizontally)
+* margin: 2rem auto.
+
+      Centers horizontally.
 
 You can use negative margins, by the way.
 
-## [Vertical] Margin Collapsing
+## Vertical Margin Collapsing
 
-Remember about margin collapsing in CSS:
-the resulting vertical margin is the biggest one;
-vertical margins do not add up if you have two elements side by side, for example.
-Horizontal margins do, in fact, add up.
+Remember about vertical (top-bottom) margin collapsing in CSS:
+the resulting vertical margin is the biggest one.
 
-## Box sizing (box-sizing)
+Observe: horizontal margins do, in fact, add up.
 
-Here is how the resulting width of an element is calculated by default (`box-sizing: content-box`):
+## Box sizing
+
+Box sizing is important when you set `width` or `height` of an element.
+The default box sizing is `content-box`.
+
+Here is how total (rendered width) is calculated with `box-sizing: content-box`:
 
     left border + left padding + content width + right padding + right border
 
-By default, width and height CSS props set content width and height.
-Therefore, you may run out of space since the size of padding and border is not taken into account.
-This behavior can be changed with `box-sizing: border-box`.
+When `box-sizing: content-box` is used,
+`width` and `height` CSS properties set (content width) and (content height).
+Therefore, your elements might overflow since the size of padding and border are discarded.
+Because of this, you use `box-sizing: border-box`.
 
-If `box-sizing: border-box` is set,
-then padding and border size are taken into account when you specify width and height.
-And so the content of an element itself may shrink.
+When `box-sizing: border-box` is set,
+the total (rendered width) takes into account padding and border,
+and so the content of an element itself may shrink so that an element fits in a container.
 
-Filling area is an area of content + padding + border.
-When you specify `background-image` or `background-color` property, for example,
-it occupies the filling area of a given element.
+## background-image & background-color
 
-## Position Property
+When you use `background-image` or `background-color` properties,
+their values occupy a so-called filling area of a given element,
+and the filling area is an area calculated as content + padding + border.
+
+## position
 
 `position` property allows you to control how elements are positioned on the page.
 
 ## Stacking Context and Z index
 
-Stacking Context and Z index allow you to control the layering of elements.
+Stacking context and Z index allow you to control the layering of elements.
 Z indexes are scoped to Stacking Contexts.
-
-## Background Images
-
-Background Images can be used for styling as well.
-Your image dimension should be two or three times larger than the dimension of displayed image since browsers many times scale your images.
 
 ## Inheritance
 
 Some properties are inherited and some are not. You can control inheritance.
 
-## Visibility
+## visibility and display
 
-`visibility: hidden` hides an element: it still takes up some space;
-`display: none` completely removes an element - it does not take up any space.
+`visibility: hidden` hides an element: it still takes up space in the DOM.
+`display: none` completely removes an element: it does not take up any space.
 
-## Content Layout
+## Content layout
 
-To lay out content, you use float, flexbox, and grid.
-Just forget about floats as they are obsolete and focus on mastering flexbox & grid.
+To lay out content, one uses float, flexbox, and grid.
 
 ## Flexbox
 
@@ -150,8 +152,7 @@ https://css-tricks.com/snippets/css/a-guide-to-flexbox/
 
 ## Grid
 
-Grid only uses column axis and row axis - you cannot change the direction of those.
-Perhaps resort to flexbox since grid is too rigid.
+Grid only uses column axis and row axis, and you cannot change the direction of those.
 
 https://css-tricks.com/complete-guide-css-grid-layout/
 
