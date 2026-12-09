@@ -13,7 +13,8 @@ See "Practical Cryptography in Python", Chapter 4 Asymmetric Encryption: public 
 
 In RSA, a private key is generated first,
 and then a public key is obtained from it, but not the other way around, hence asymmetry.
-RSA can't encrypt large messages.
+
+RSA can't encrypt large messages and operates on integers: see how RSA digital signatures work.
 
 Alice generates her own private / public key pair, and Bob does the same.
 Then they exchange their public keys with each other, while keeping their private keys in secret.
@@ -54,9 +55,19 @@ you will obtain a different ciphertext every time you perform an encryption.
 
 See "Practical Cryptography in Python", Chapter 4 Asymmetric Encryption: public / private keys.
 
-## PEM
+## Privacy Enhanced Mail file format
 
-PEM encoding allows you to transform keys, certificates, etc. into bytes and vice versa.
-So, these bytes in turn can be stored on a disk or transferred over a wire.
+PEM file format which wraps a base64-encoded text with `---BEGIN---` and `---END---` headers.
+
+A base64-encoded text, in particular, can be:
+
+* Keys.
+* Certificates.
+* Certificate revocation lists.
+* Certificate signing requests.
+
+Roughtly, PEM allows you to transform code entities into a file.
+The file can then be transferred over a wire or stored on a disk.
+Observe: everything that can be converted to base64 can be a content of a PEM file.
 
 See "Practical Cryptography in Python", Chapter 4 Asymmetric Encryption: public / private keys.

@@ -5,16 +5,13 @@
 MAC serves two purposes:
 
 1. Prove a message integrity, just like hashing does.
-2. Prove a message authenticity, to verify that a message has been sent by a trusted party.
+2. Prove a message authenticity, to verify that a message has been sent by a known party.
 
-Message integrity is especially important to prevent cut-and-paste attacks.
-Message authenticity is important so that you understand that a message comes from a trusted party:
-remember, anyone who has an encryption key can encrypt and send a message,
-so it's important to verify that a message comes from a trusted party.
+Message integrity is especially important to prevent attacks on ciphertext in-transit.
+Message authenticity is important so that you understand that a message comes from a known party.
 
 MAC is also sometimes called a message tag.
-MAC is signed with a pre-shared symmetric secret key and is sent with an actual message.
-It's important to sign a MAC with a symmetric secret key so that no MITM attack is possible.
+To prevent a MITM attack on MACs, secret keys have to be shared.
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
@@ -25,14 +22,21 @@ This process is called AEAD which stands for authenticated encryption with addit
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
-## MAC flows
+## Possible MAC flows
 
 * Encrypt-then-MAC.
 
-      The recommended option.
+      The recommended option since an attacker may temper with a ciphertext in transit,
+      so it's important to check the integrity of a ciphertext.
 
 * MAC-then-encrypt.
+
+      A disadvantage: an obtained ciphertext can be attacked while in transit.
+
 * Encrypt-and-MAC.
+
+      The approach computes MAC over a plaintext,
+      encrypts a plaintext, but does not encrypt the MAC.
 
 ## Encrypt-then-MAC flow
 
@@ -55,7 +59,7 @@ See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures
 HMAC is based on a hash function and a pre-shared symmetric secret key,
 and serves as an alternative to digital certificates, which rely on asymmetric cryptography.
 
-Understand: HMAC key and encryption key are separate entities.
+Understand: HMAC key and encryption key are two separate entities.
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
@@ -67,19 +71,21 @@ See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures
 
 ## RSA Digital Signatures
 
-Suppose a message is given.
-Then digital signatures are used to prove integrity and authenticity.
+Suppose a message to be signed is given.
+Suppose further you are about to transfer a plaintext message - no message encryption is used.
+To sign a message with RSA private / public key pair, implement the following:
 
-To sign a message with RSA private / public key pair, follow this routine:
+1. Generate RSA private / public key for a message signing.
+2. Send the public key to all interested parties.
+3. Compute a message hash H of the message.
+4. Encrypt the hash H with a private key.
 
-1. Generate RSA private / public key.
-2. Send the public key to all communication parties.
-3. Obtain a message you want to digitally sign.
-4. Compute a message hash H of the message.
-5. Encrypt the hash H with a private key.
-6. Send the message and the encrypted hash to all communication parties.
+        Remember that RSA operates on integers,
+        that's why hash is needed, among other reasons.
 
-So, the encrypted hash H is a signature of the data.
+5. Send the message and the encrypted hash to all interested parties.
+
+So, the encrypted hash H is a signature of the message.
 
 To verify the signature upon a message arrival:
 
@@ -91,16 +97,41 @@ To verify the signature upon a message arrival:
 
 2. Compute the messages hash and compare it with the obtained hash H.
 
-        This way, integrity is proved.
+        This way, the message integrity is proved.
 
 Important:
 observe that a private key is used for signing in this case, unlike in the encryption scheme.
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
+## RSA Digital Signatures and Message Encryption
+
+Suppose you want to sign a message and also encrypt it.
+Separate keys are used for signing and encryption:
+
+1. Sign a document with a private signing key.
+2. Bundle together the document and the signature.
+3. Encrypt the bundle with the encryption key.
+
+          A shared symmetric key may be used for this.
+
+Once the bundle is received:
+
+1. Decrypt the bundle with the decryption key.
+2. Perform the signature validation.
+
+Important: one should sign a plaintext document, but not a ciphertext of the document.
+This way, the signature can't be stripped by an attacker and is not exposed to eavesdroppers.
+
+For even greater security,
+the encrypted bundle may be signed as well, just like an additional envelope,
+to prevent various attacks on ciphertext.
+
+See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
+
 ## RSA Encryption vs RSA Digital Signatures
 
-"Practical Cryptography in Python" provides a wonderful summary:
+"Practical Cryptography in Python" provides a succinct summary:
 
         Encryption with the RSA public key keeps the message confidential:
         only the private key owner can read it.
@@ -110,16 +141,15 @@ See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
-## Should you first encrypt and then digitally sign or vice versa?
-
-One should sign a plaintext document, but not a ciphertext.
-
-See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
-
 ## MAC vs Digital Signature
 
-# TODO.
+Here are the differences between MACs and digital signatures:
 
+1. MACs use shared symmetric keys, while digital signature rely on a private / public key pair.
+2. Digital signatures provide non-repudiation.
+
+        Once a message has been signed, you cannot deny that you haven't signed it.
+        Further, in many countries, digital signatures have legal status.
 
 # TODO:
 This system is great, but it has a couple of important flaws. First of all, how does the

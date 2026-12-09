@@ -29,5 +29,5 @@ Objectives of cryptography are:
 ## Bytes
 
 When you apply cryptographic functions to your data,
-always make ensure the data is in bytes,
-since errors can arise otherwise.
+always make ensure the data is encoded in bytes,
+since subtle errors can arise otherwise.

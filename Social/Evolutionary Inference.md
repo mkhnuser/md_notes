@@ -10,3 +10,7 @@ Adaptation is composed of selection and heredity.
 ## Macroevolution
 
 ...
+
+## Evolutionary Ingenuity
+
+...
