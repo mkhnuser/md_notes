@@ -1,8 +1,12 @@
 # Pydantic
 
+## Float field edge-case
+
+Remember: `float` field accepts an infinity value by default.
+
 ## Field Validators
 
-Consider the usage of Pydantic field validators for custom complex validation logic.
+Consider the usage of pydantic field validators for custom complex validation logic.
 
 ## Pydantic Settings
 

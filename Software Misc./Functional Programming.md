@@ -6,8 +6,8 @@ Functional programming does not have the concept of inheritance.
 
 ## Side Effects
 
-Side effects are any effects caused by a function except for accepting
-a user input and returning an output.
+Side effects are any effects caused by a function
+except for accepting a user input and returning an output.
 
 The absence of side effects makes a formal verification of your program much easier.
 
@@ -20,11 +20,11 @@ A function is a pure function if and only if:
 
 Naturally, it's easy to read, test, and write pure functions.
 
-### Memoization
+## Memoization of Pure Functions
 
 Pure functions can be safely memoized.
 
-### Parallelization
+## Parallelization of Pure Functions
 
 Pure functions can be easily parallelized.
 
@@ -38,17 +38,13 @@ Higher order functions are functions which accept or return other functions.
 A function invocation can be replaced with its value.
 If a function is not referentially transparent, we call it referentially opaque.
 
+https://www.baeldung.com/cs/referential-transparency#referential-transparency
+
 ## Closures
 
 Closure refers to an ability of a function to access its enclosing scope.
-In Python, beware of `nonlocal` and `global`,
-you don't need these keywords to mutate mutable types: lists, dicts, etc.
 
 ## Currying
 
 Currying is the process of transforming a function which takes multiple arguments
 into a series of functions which accept only one.
-
-## Links
-
-https://www.baeldung.com/cs/referential-transparency#referential-transparency

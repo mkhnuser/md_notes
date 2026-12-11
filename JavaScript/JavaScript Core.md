@@ -56,7 +56,6 @@ Hoisting moves object declarations to the top of their scope:
 
 When you declare an empty `let` variable, it will be initialized to `undefined`:
 
-
     > let variable;
     undefined
     > console.log(variable)

@@ -1,12 +1,11 @@
 # Closures
 
-## Overview
+## nonlocal and global
 
-In Python, you have `nonlocal` and `global` keywords.
-Understand: you can always mutate mutable data types: lists, dicts, etc.
-You only need `nonlocal` or `global` to reassign immutable objects.
+Understand: you can always mutate mutable data types: `list`, `dict`, etc.
+You only need `nonlocal` or `global` only to reassign values to variables.
 
-## Closures without nonlocal & global
+## nonlocal and global caveats
 
 ```
 def new_collection(initial_docs: list[str]) -> Callable:
@@ -17,5 +16,5 @@ def new_collection(initial_docs: list[str]) -> Callable:
     return add_doc
 ```
 
-Note that in the example above, you don't need the keyword since you
-are dealing with a mutable type - list.
+Note that in the example above,
+you don't need the `nonlocal` and `global` keywords since simply mutate mutable types.

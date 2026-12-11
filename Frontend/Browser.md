@@ -4,6 +4,11 @@
 
 Origin = scheme + host name + port.
 
+## Sandboxing
+
+A browser runs a JavaScript code in a sandbox environment:
+permissions have to be explicitly granted to access a user's operating system.
+
 ## Same Origin Policy
 
 Local storage, session storage, and IndexedDB are per origin.
