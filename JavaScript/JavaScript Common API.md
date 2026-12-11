@@ -1,4 +1,4 @@
-# JavaScript API
+# JavaScript Common API
 
 ## Timeout API
 

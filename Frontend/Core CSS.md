@@ -155,13 +155,3 @@ https://css-tricks.com/snippets/css/a-guide-to-flexbox/
 Grid only uses column axis and row axis, and you cannot change the direction of those.
 
 https://css-tricks.com/complete-guide-css-grid-layout/
-
-## Adaptive Layout
-
-Use `max-width` property and relative units to achieve responsive layout.
-
-To build responsive layout, you have these three strategies:
-
-1. You adapt your design based on popular devices (iPhone, Samsung Galaxy, etc.);
-2. You adapt your design based on screen width ranges;
-3. You gradually adapt your design as it breaks.

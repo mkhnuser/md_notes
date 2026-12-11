@@ -129,19 +129,19 @@ Python: последний фронтир
 Продвинутый пайтон.
 Нюансы языка, популярные ошибки, советы из практики
 
-# NOTE: no-comma string autoconcatenations: ("a" "b", "c") will create a tuple of two strings.
 # NOTE: tuple creation misconception: tuple_ = ("a") won't create a tuple.
+# NOTE: no-comma string autoconcatenations: ("a" "b", "c") will create a tuple of two strings.
 # NOTE: [4, 4, 4, 4] == (4, 4, 4, 4)  # False.
 # NOTE: return and assert as functions.
 # NOTE: obj .attr possibility.
 
 # NOTE: Incomplete understanding of a context manager protocol: the return type.
+# NOTE: The true reason for name mangling and why it doesn't work on already instantiated objects.
 <!-- Late Binding Closures. Python looks up variables inside closures when the inner function is called, rather than when it is defined. Creating functions inside a loop (such as [lambda: i for i in range(3)]) results in every function referencing the final value of the loop variable. Fix this by capturing the current value with a default argument like lambda i=i: i. -->
 Late binding closures happen because of how LEGB rule works, see your Python notes on it.
 <!-- Shadowing Built-in Names. Naming a variable list, str, or id overwrites Python's built-in functions in the local scope. Calling str() later in that scope will raise a TypeError. -->
 The same applies for module names: try creating a module with the same name as sys.
 Tell them about module caching and a possibility of hot reloading.
-# NOTE: The true reason for name mangling and why it doesn't work on already instantiated objects.
 
 <!-- Mutable Default Arguments. Default function arguments are evaluated only once when the function is defined, not each time it is called. Developers on Stack Overflow agree that passing a mutable default like a list (def func(items=[])) causes changes to persist across subsequent calls. Use None as the default and initialize the list inside the function instead. -->
 <!-- Modifying a List (a dict or whatever) While Iterating. Adding or removing elements from a list during a for loop shifts element indices and causes items to be skipped. Build a new list using a list comprehension or iterate over a shallow copy (items[:]) instead. -->
@@ -156,10 +156,10 @@ Tell them about module caching and a possibility of hot reloading.
 Хеширование: пароли, SHA256, argon2id, соль
 Симметричное шифрование: AES, ключи, файлы
 Ассиметричное шифрование: RSA, PEM, схемы генерации ключей
-Цифровые подписи и сертификаты: HMAC, Certificate Chain, ....
+Цифровые подписи и сертификаты: HMAC, Signatures, Certificates
 Подключаем TLS-сертификат: CA, HTTPS, nginx
 
-Безопасность веб-приложений: SOP, CORS, CSP, sanitization, цифровые подписи
+Безопасность веб-приложений: SOP, CORS, CSP, sanitization, цифровые подписи и хэш-суммы
 
 PostgreSQL: архитектура, WAL, Shared Buffers
 PostgreSQL: транзакции, ACID, MVCC, изоляция, блокировки
@@ -173,4 +173,4 @@ PostgreSQL: JSON, hstore, расширения
 Математика: индукция и рекурсия
 Математика: комбинаторика, графы и FSM
 
-Python, JavaScript, TypeScript, C, Rust, Bash.
+Python, JavaScript, TypeScript, Bash, C, Rust.

@@ -131,6 +131,10 @@ See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures
 
 ## RSA Encryption vs RSA Digital Signatures
 
+In RSA encryption, a payload is encrypted with a public key.
+In RSA Digital signatures, a payload is encrypted with a private key.
+In both schemes, public keys are to be shared.
+
 "Practical Cryptography in Python" provides a succinct summary:
 
         Encryption with the RSA public key keeps the message confidential:
@@ -146,12 +150,11 @@ See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures
 Here are the differences between MACs and digital signatures:
 
 1. MACs use shared symmetric keys, while digital signature rely on a private / public key pair.
+
+        Once a shared symmetric MAC key is compromised, all messages can be untagged.
+        Whereas if a private signing key is compromised, it can be revoked.
+
 2. Digital signatures provide non-repudiation.
 
         Once a message has been signed, you cannot deny that you haven't signed it.
-        Further, in many countries, digital signatures have legal status.
-
-# TODO:
-This system is great, but it has a couple of important flaws. First of all, how does the
-world know that the RSA public key really belongs to the EA (and is not a fake from the
-WA, for example)? This is a critically important question and we’ll get to it a bit later.
+        In many countries, digital signatures have a legal status, and MACs do not.
