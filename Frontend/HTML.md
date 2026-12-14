@@ -1,25 +1,46 @@
 # HTML
 
-## HTML Template
+## script tag
 
-Here goes a standard HTML template:
+You usually put the script tag in the head of the document.
+By default, the script tag will block the DOM construction:
 
-    <!DOCTYPE html>
-    <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Title</title>
+      <script src="script.js"></script>
 
-        <!-- A link to a stylesheet. -->
-        <link href="css/style.css" rel="stylesheet">
+The browser will literally pause DOM construction and execute the file.
+Note: you can move the script tag at the bottom of the body.
 
-        <!-- An optional font to use. -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-      </head>
-      <body>
-        <h1>Test</h1>
-      </body>
-    </html>
+https://master.dev/courses/getting-started-javascript-v3/loading-javascript-in-the-browser/
+
+## script tag and defer boolean option
+
+The script tag with defer will download the script in the background,
+without blocking DOM construction:
+
+      <script defer src="script.js"></script>
+
+The script will be executed as soon as the DOM is formed.
+
+Understand: deferred scripts preserve execution order:
+
+      <script defer src="one.js"></script>
+      <script defer src="two.js"></script>
+      <script defer src="three.js"></script>
+
+In the example above, first the script `one.js` is run, then `two.js`, then `three.js`.
+
+https://master.dev/courses/getting-started-javascript-v3/loading-javascript-in-the-browser/
+
+## script tag and async boolean option
+
+The script tag with defer will download the script in the background,
+without blocking DOM construction:
+
+      <script async src="script.js"></script>
+
+The script is executed as soon as it's downloaded,
+so the DOM construction is blocked as soon as the script is ready.
+
+Async scripts don't preserve execution order.
+
+https://master.dev/courses/getting-started-javascript-v3/loading-javascript-in-the-browser/

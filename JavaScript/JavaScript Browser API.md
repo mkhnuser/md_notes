@@ -31,6 +31,8 @@ One may use `Event.stopImmediatePropagation` to exit in-order event invocation o
 * A form submission `submit` event will reload a page upon a form submission.
 * A `click` event on an `a` tag navigates to a page specified in `href=`.
 
+You can prevent the default behavior in your applications.
+
 ## Preventing event default behavior
 
 `Event.preventDefault` is used for preventing the browser's event default behavior.
