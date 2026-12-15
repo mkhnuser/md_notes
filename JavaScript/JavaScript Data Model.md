@@ -6,10 +6,6 @@ There are 7 primitive data types and only one a non-primitive data type.
 Everything that's not a primitive is the non-primitive type:
 objects, arrays, functions, dates, sets, maps.
 
-## Variables are references
-
-When a variable is created, you create a reference to its value.
-
 ## Primitive Data Types
 
 * String.
@@ -20,7 +16,7 @@ When a variable is created, you create a reference to its value.
 * Null.
 * Symbol.
 
-Primitive data types are always passed by value: an actual copy is made.
+Primitive data types are always passed to functions by value: an actual copy is made.
 
 ## The non-primitive Data Type
 
@@ -55,7 +51,7 @@ Observe: empty objects are always truthy.
 ## Arrays
 
 Since arrays are non-primitive types, they are objects, and so notes on objects apply to them too:
-`[1] === [1]` evaluates to false, since the identity is compared, and not content.
+`[1] === [1]` and `[1] == [1]` evaluates to false, since the identity is compared, and not content.
 
 https://stackoverflow.com/questions/5048371/are-javascript-arrays-primitives-strings-objects
 
