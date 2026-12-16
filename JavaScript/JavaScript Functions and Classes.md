@@ -1,5 +1,9 @@
 # JavaScript Functions and Classes
 
+## Default return value
+
+If no explicit return is present in a function, `undefined` is returned.
+
 ## Named Functions
 
 One advantage of having named functions over anonymous ones is the introspection:

@@ -14,3 +14,7 @@ Adaptation is composed of selection and heredity.
 ## Evolutionary Ingenuity
 
 ...
+
+## Adaptive Evolution
+
+...

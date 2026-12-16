@@ -4,7 +4,7 @@
 
 Every browser window, tab and iframe gets its own window object.
 
-# TODO: Examine window.open method.
+# TODO: Examine window.open method deeper.
 
 ## DOM Element
 
@@ -29,6 +29,7 @@ Every browser window, tab and iframe gets its own window object.
 3. `document.querySelector(".className")`.
 
         Returns the first element matched by a CSS selector.
+        Otherwise, null is returned.
 
 4. `document.querySelectorAll(".className")`.
 
