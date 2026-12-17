@@ -174,3 +174,4 @@ PostgreSQL: JSON, hstore, расширения
 Математика: комбинаторика, графы и FSM
 
 Python, JavaScript, TypeScript, Bash, C, Rust.
+React, Express.
