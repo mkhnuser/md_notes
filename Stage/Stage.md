@@ -92,26 +92,33 @@ Deep Learning.
 Foundational LLM Knowledge.
 Computer Networks.
 
-Михеенко >> Техно Очерки
-Михеенко >> Широкие Повести
+Михеенко >> Техно Хаос
+Михеенко >> Широкие Очерки
 
 250 - Патрон;
 500 - Патрон+;
-1000 - Благодетель;
-2000 - Сир.
+1000 - Сир.
 
 A Day Plan:
 
-* "Just use Postgres" book.
 * "Practical Cryptography in Python" book.
-* "Microservices in Python" book.
+* Build three most interesting JS projects.
+
+      Find projects here: https://roadmap.sh/frontend/projects?difficulty=intermediate
+      Do them in TypeScript.
+      Plus skim over this: https://www.typescriptlang.org/docs/handbook/intro.html
+
+* "Microservices in Python" book. -- Finish after Crypto book.
+* "Just use Postgres" book. -- Finish after Crypto book.
+
+After projects, Algoexpert.
 
 master.dev Plan:
 
-* Intro;
-* CSS on master.dev + CSS on Udemy;
-* JS + JS on Udemy + the JS book.
-* TypeScript + the TypeScript book.
+* Intro; -- Done.
+* CSS on master.dev + CSS on Udemy; -- Later.
+* JS + JS on Udemy + the JS book. -- Done + Later (advanced parts).
+* TypeScript + the TypeScript book. -- Done.
 * React + React on Udemy + the React book.
 * NodeJS + the NodeJS book.
 
@@ -153,13 +160,13 @@ Tell them about module caching and a possibility of hot reloading.
 # NOTE: Reinventing the wheel and not utilizing C built-in functions for optimized performance.
 # NOTE: You are not embracing Python's philosophy and try to make Java out of it.
 
-Хеширование: пароли, SHA256, argon2id, соль
+Хеширование: пароли, SHA256, bcrypt, argon, соль
 Симметричное шифрование: AES, ключи, файлы
 Ассиметричное шифрование: RSA, PEM, схемы генерации ключей
 Цифровые подписи и сертификаты: HMAC, Signatures, Certificates
 Подключаем TLS-сертификат: CA, HTTPS, nginx
 
-Безопасность веб-приложений: SOP, CORS, CSP, sanitization, цифровые подписи и хэш-суммы
+Безопасность веб-приложений: SOP, CORS, CSP, цифровые подписи и хэш-суммы
 
 PostgreSQL: архитектура, WAL, Shared Buffers
 PostgreSQL: транзакции, ACID, MVCC, изоляция, блокировки
@@ -173,5 +180,5 @@ PostgreSQL: JSON, hstore, расширения
 Математика: индукция и рекурсия
 Математика: комбинаторика, графы и FSM
 
-Python, JavaScript, TypeScript, Bash, C, Rust.
+Python, JavaScript, TypeScript, C, Bash, Rust.
 React, Express.

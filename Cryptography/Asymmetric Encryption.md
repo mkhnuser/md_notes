@@ -31,14 +31,12 @@ See "Practical Cryptography in Python", Chapter 4 Asymmetric Encryption: public 
 
 ## RSA private key for encryption
 
-Understand: when RSA is used for digital signatures, a private key is used for encryption.
+Understand: when RSA is used for digital signatures, a private key is used for a signing process.
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
 ## RSA limitation
 
-Understand:
-RSA can't encrypt large messages and operates only on integers:
-see RSA digital signatures.
+Understand: RSA operates on small messages, around ~190 bytes.
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 

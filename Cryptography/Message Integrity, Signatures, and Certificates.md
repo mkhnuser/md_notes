@@ -102,6 +102,10 @@ To verify the signature upon a message arrival:
 Important:
 observe that a private key is used for signing in this case, unlike in the encryption scheme.
 
+Important:
+a reliable hashing function has to be used,
+see exercise 5.9 in "Practical Cryptography in Python".
+
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
 ## RSA Digital Signatures and Message Encryption
@@ -158,3 +162,12 @@ Here are the differences between MACs and digital signatures:
 
         Once a message has been signed, you cannot deny that you haven't signed it.
         In many countries, digital signatures have a legal status, and MACs do not.
+
+## Elliptic Curve Digital Signature Algorithm
+
+Since RSA is largely phased out now,
+ECDSA is an alternative to RSA signatures.
+To use ECDSA, you choose an elliptic curve:
+for example, NIST's P-384 curve can be used.
+
+See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
