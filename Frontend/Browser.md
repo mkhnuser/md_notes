@@ -2,7 +2,7 @@
 
 ## Origin
 
-Origin = scheme + host name + port.
+An origin = a protocol scheme + a host name + a port.
 
 ## Sandboxing
 

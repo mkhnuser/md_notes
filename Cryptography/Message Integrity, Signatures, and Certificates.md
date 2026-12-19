@@ -171,3 +171,56 @@ To use ECDSA, you choose an elliptic curve:
 for example, NIST's P-384 curve can be used.
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
+
+## Public Key Certificate
+
+A public key certificate binds subject's identity and its public key.
+A public key certificate contains:
+
+1. Issuer's identity.
+2. Subject's identity.
+3. Subject's public key.
+
+The certificate issuer creates a certificate and signs it with its own private key.
+Anyone who possesses the issuer's public key can verify the issuer's signature.
+
+Public key certificate is also known as a digital certificate or an identity certificate.
+
+See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
+
+## Id verification and a public key certificate
+
+Suppose a certificate is verified.
+Then, to verify that an entity is indeed the subject of the certificate:
+
+1. Generate a message.
+2. Let the entity sign it with its private key.
+3. Verify the signature with the public key certificate's public key.
+
+See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
+
+## Certificate Revocation
+
+A digital certificate can be revoked using its serial number field.
+
+## TLS/SSL Server Certificate
+
+Suppose that a public key certificate has been issued to a web server by an issuer.
+
+When a client connects to a web server,
+it checks the issued certificate so that to verify that a server is indeed who it claims to be,
+which is important since a DNS record might had been hijacked.
+
+## TLS/SSL Client Certificate
+
+A client may use a client certificate to authenticate themself: a common scheme in VPNs.
+
+## Code-signing Certificate
+
+Code-signing certificates may be used to verify that the application binary is legit.
+
+## PGP
+
+PGP is decentralized?
+
+https://en.wikipedia.org/wiki/Key_signing_party

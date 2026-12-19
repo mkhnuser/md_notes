@@ -11,6 +11,9 @@ For Chemistry, read "Chemistry The Central Science".
 
 h5bp - default nginx configuration.
 
+After Tailwind, examine its headless UI components:
+https://github.com/tailwindlabs/headlessui
+
 https://master.dev/learn/react/
 https://master.dev/courses/fullstack-app-codex/
 https://master.dev/courses/blazingly-fast-js/
@@ -108,10 +111,20 @@ A Day Plan:
       Do them in TypeScript.
       Plus skim over this: https://www.typescriptlang.org/docs/handbook/intro.html
 
+      Do:
+      1. Use tsc --watch.
+      2. Run local Python server to prevent CORS errors.
+
+           Alternatively, a live-server package can be used.
+
+      3. Reload the browser manually so that a page is refreshed.
+
+           To prevent the manual reload, use Vite.
+
 * "Microservices in Python" book. -- Finish after Crypto book.
 * "Just use Postgres" book. -- Finish after Crypto book.
 
-After projects, Algoexpert.
+! After projects, Algoexpert.
 
 master.dev Plan:
 
