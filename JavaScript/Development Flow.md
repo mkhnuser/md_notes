@@ -14,12 +14,19 @@ Important considerations for starting a CSS project:
 
 ## Vanilla TypeScript Project
 
-1. Use `tsc --watch`.
-2. Run a local Python server to prevent CORS errors.
+1. Init a project and install TypeScript as a dev dependency:
 
-      Alternatively, a `live-server` package can be used.
+        npm init -y
+        npm install --save-dev typescript
 
-3. Reload the browser manually so that a page is refreshed.
+2. Populate TypeScript config.
+3. Use `tsc --watch`.
+4. Run a local Python server to prevent CORS errors:
+
+        python3 -m http.server 8000
+
+        Alternatively, a node `live-server` package can be used.
+
+5. Reload the browser manually so that a page is refreshed.
 
       To prevent the manual reload, use Vite.
-

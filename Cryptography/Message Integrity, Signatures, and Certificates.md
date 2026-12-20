@@ -174,14 +174,14 @@ See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures
 
 ## Public Key Certificate
 
-A public key certificate binds subject's identity and its public key.
+A certificate binds (subject's identity & subject's other information) and its public key.
 A public key certificate contains:
 
 1. Issuer's identity.
 2. Subject's identity.
 3. Subject's public key.
 
-The certificate issuer creates a certificate and signs it with its own private key.
+An issuer digitally signs a certificate with its private key.
 Anyone who possesses the issuer's public key can verify the issuer's signature.
 
 Public key certificate is also known as a digital certificate or an identity certificate.
@@ -193,31 +193,39 @@ See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures
 Suppose a certificate is verified.
 Then, to verify that an entity is indeed the subject of the certificate:
 
-1. Generate a message.
-2. Let the entity sign it with its private key.
-3. Verify the signature with the public key certificate's public key.
+1. Generate bytes on a server.
+2. Let the entity digitally sign the bytes with its private key.
+3. On the server, verify the signature with the public key certificate's public key.
+
+Thus, we've showed that an entity is indeed the owner of the certificate.
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
-## Certificate Revocation
+## Public Key Certificate Format
 
-A digital certificate can be revoked using its serial number field.
+The most popular format for a certificate is the X.509 format, which is used in TLS.
 
-## TLS/SSL Server Certificate
+See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
-Suppose that a public key certificate has been issued to a web server by an issuer.
+## Chain of Certificates
 
-When a client connects to a web server,
-it checks the issued certificate so that to verify that a server is indeed who it claims to be,
-which is important since a DNS record might had been hijacked.
+A server usually presents a chain of certificates which contains:
 
-## TLS/SSL Client Certificate
+1. A leaf server certificate.
+2. All intermediate certificates which link to the leaf certificate.
 
-A client may use a client certificate to authenticate themself: a common scheme in VPNs.
+Each certificate is signed with a private key of a next node up the chain.
+Each certificate is verified with a public key of a next certificate up the chain.
+A client successively verifies the chain until a self-signed root certificate is encountered.
 
-## Code-signing Certificate
+See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
-Code-signing certificates may be used to verify that the application binary is legit.
+## Replay Attacks
+
+Authenticated messages can be intercepted by resent by an attacker.
+To prevent this, you use a combination of a timestamp and nonce over a time window.
+
+See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
 ## PGP
 

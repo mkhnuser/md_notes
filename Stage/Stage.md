@@ -135,14 +135,6 @@ master.dev Plan:
 * React + React on Udemy + the React book.
 * NodeJS + the NodeJS book.
 
-Работа в IT: семь резюме одновременно?
-
-Проектируем HTTP REST API: HATEOAS, версионирование, защита
-Гексагональная архитектура: Hexagonal, Repository, Unit of Work
-Отказоустойчивая архитектура: Retries, Circuit Breaker, Backpressure
-Проектируем сложную схему данных в PostgreSQL: JSON, даты, индексы
-SQL: 10 опасных ошибок
-
 Python: для тех, кто уже в IT
 
 Python: последний фронтир
@@ -172,6 +164,14 @@ Tell them about module caching and a possibility of hot reloading.
 # NOTE: The usage of or / and instead of if / else blocks.
 # NOTE: Reinventing the wheel and not utilizing C built-in functions for optimized performance.
 # NOTE: You are not embracing Python's philosophy and try to make Java out of it.
+
+Работа в IT: семь резюме одновременно?
+
+Проектируем HTTP REST API: HATEOAS, версионирование, защита
+Гексагональная архитектура: Hexagonal, Repository, Unit of Work
+Отказоустойчивая архитектура: Retries, Circuit Breaker, Backpressure
+Проектируем сложную схему данных в PostgreSQL: JSON, даты, индексы
+SQL: 10 опасных ошибок
 
 Хеширование: пароли, SHA256, bcrypt, argon, соль
 Симметричное шифрование: AES, ключи, файлы
