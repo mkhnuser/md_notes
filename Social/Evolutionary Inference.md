@@ -18,3 +18,9 @@ Adaptation is composed of selection and heredity.
 ## Adaptive Evolution
 
 ...
+
+## Ant Farms and Poison Frogs
+
+The link between leaf-cutting ants, fungus, pathogen, and evolving antibiotic is astounding.
+Slash-and-burn agriculture was popular to furtulize soil and get rid of pathogens in it.
+However, it's no longer possible because of economic, political, and areal reasons.

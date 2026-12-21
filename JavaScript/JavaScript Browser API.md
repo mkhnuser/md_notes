@@ -6,43 +6,6 @@ Every browser window, tab and iframe gets its own window object.
 
 # TODO: Examine window.open method deeper.
 
-## DOM Element
-
-`Element` is the base class for all DOM elements.
-
-## Different ways to access DOM elements
-
-1. `document.getElementById("elIdentity")`.
-
-        Return Element if id is present in the document.
-        Otherwise, null is returned.
-
-2. `document.getElementsByClassName("elsClassName")`.
-
-        Returns a live HTMLCollection of elements.
-
-        Note: elements within this collection are live:
-        any change to the element in the DOM is reflected in the HTMLCollection.
-
-        Use Array.from(HTMLCollection) to obtain a useful array.
-
-3. `document.querySelector(".className")`.
-
-        Returns the first element matched by a CSS selector.
-        Otherwise, null is returned.
-
-4. `document.querySelectorAll(".className")`.
-
-        Returns all elements which are matched by a CSS selector.
-        The elements are represented by a static NodeList.
-
-        NodeList collection is not live but static.
-
-## Useful Element methods
-
-1. `Element.closest(".clsName")`.
-2. ...
-
 ## Event propagation
 
 Event propagation happens in three stages:

@@ -69,7 +69,11 @@ CBC MAC is another mechanism for MAC generation.
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 
-## RSA Digital Signatures
+## Digital Signatures Use Cases
+
+https://en.wikipedia.org/wiki/DKIM
+
+## RSA Digital Signatures Flow
 
 Suppose a message to be signed is given.
 Suppose further you are about to transfer a plaintext message - no message encryption is used.

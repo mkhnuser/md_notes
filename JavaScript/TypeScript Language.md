@@ -4,6 +4,8 @@
 
 TypeScript is a syntactic superset of JavaScript.
 
+https://www.typescriptlang.org/docs/handbook/intro.html
+
 ## Literal Types
 
 The following syntax allows one to create a literal type:
@@ -88,10 +90,25 @@ https://master.dev/courses/typescript-v4/constructables-function-overloads/
 
 https://master.dev/courses/typescript-v4/this-types/
 
+## Type Narrowing
+
+An object may be of multiple possible types.
+You will want to narrow its type: that's what we call a type narrowing.
+
 ## Type Guards
 
-Type Guards are a wonderful way to ensure that an object follows a specification.
+Type guards is a mechanism of achieving type narrowing in TypeScript.
 
-# TODO: Investigate further.
+## in Operator Type Narrowing
 
+Given an object, one can check a key in this object to narrow its type.
+
+https://www.udemy.com/course/learn-typescript/learn/lecture/32687128#overview
+
+## Type Predicates Type Narrowing
+
+Type predicates are a wonderful way to ensure that an object is of a specific type.
+Type predicates are an example of a type narrowing.
+
+https://www.udemy.com/course/learn-typescript/learn/lecture/32687134#overview
 https://master.dev/courses/typescript-v4/type-guards/

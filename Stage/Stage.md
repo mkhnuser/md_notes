@@ -106,21 +106,9 @@ A Day Plan:
 
 * "Practical Cryptography in Python" book.
 * Build three most interesting JS projects.
-
-      Find projects here: https://roadmap.sh/frontend/projects?difficulty=intermediate
-      Do them in TypeScript.
-      Plus skim over this: https://www.typescriptlang.org/docs/handbook/intro.html
-
-      Do:
-      1. Use tsc --watch.
-      2. Run local Python server to prevent CORS errors.
-
-           Alternatively, a live-server package can be used.
-
-      3. Reload the browser manually so that a page is refreshed.
-
-           To prevent the manual reload, use Vite.
-
+# TODO: Return to the text wrapping problem in a task tracker project.
+# TODO: Make tasks draggable.
+# TODO: Persist tasks in a local storage.
 * "Microservices in Python" book. -- Finish after Crypto book.
 * "Just use Postgres" book. -- Finish after Crypto book.
 
@@ -194,4 +182,3 @@ PostgreSQL: JSON, hstore, расширения
 Математика: комбинаторика, графы и FSM
 
 Python, JavaScript, TypeScript, C, Bash, Rust.
-React, Express.
