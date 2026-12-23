@@ -36,7 +36,7 @@ See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures
 
 ## RSA limitation
 
-Understand: RSA operates on small messages, around ~190 bytes.
+Understand: RSA operates on small messages, 190 bytes maximum.
 
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 

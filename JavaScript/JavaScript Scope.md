@@ -58,6 +58,39 @@ To avoid a global scope pollution, use an ES module scope:
       <script defer type="module" src="two.js"></script>
       <script defer type="module" src="three.js"></script>
 
-# TODO: Add more info on this.
+# TODO: Investigate modules in JS and TS.
 
 https://master.dev/courses/getting-started-javascript-v3/scope/
+
+## Lexical Scoping
+
+Understand: the function consults the scope in which it was defined:
+
+    let variable = 42;
+
+    function inner() {
+        return variable;
+    }
+
+    function caller() {
+        let variable = 0;
+        return inner();
+    }
+
+    console.log(caller()); // 42
+
+That's especially important for closures:
+
+    function justReturn() {
+      let variable = 42;
+      function inner() {
+        return variable;
+      }
+      return inner
+    }
+
+    const returned = justReturn()
+    let variable = 0;
+    console.log(returned())  // 42
+
+Python behaves the same with respect to closures.
