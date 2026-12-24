@@ -39,22 +39,19 @@ Also, the testing is easier.
 
 ## Naming Threads
 
-Perhaps, you want to name your threads for debugging purposes.
+Consider naming your threads for debugging purposes.
 
 ## Cancelling Threads
 
 Python does not provide interfaces for cancelling threads since,
-internally, threads can hold resources.
-
+internally, threads can hold resources, and therefore their termination is unstable.
 Consider using a task object for graceful execution cancellation.
 
-## Synchronization Primitives
+## Lock
 
-### Lock
+Be aware that lock can be released by any thread, not only the thread which acquired it.
 
-Be aware that lock can be released by any thread, not only the thread which acquired it!
-
-### Condition
+## Condition
 
 Be aware of spurious wakeups.
 
@@ -62,7 +59,9 @@ Be aware of spurious wakeups.
 
 `queue` module is thread safe.
 
-Don't forget to use `.join()` and `.task_done()`.
+## join and task_done
+
+Use `.join()` and `.task_done()` when working with multithreading.
 
 The reason for the `.join()` usage is because it's not enough to check the queue size
 to determine whether the program should be finished or not:
@@ -71,7 +70,8 @@ might still be processing the task.
 
 ## `concurrent.futures` package
 
-One can use `Future` object to obtain a result from a thread.
+One can use `Future` object to obtain a result from a separate thread:
+just pass a future object to that thread.
 
 ## `threading.local`
 
@@ -80,9 +80,10 @@ no other threads can see it.
 
 ## Multiple Processes
 
-In Python, when you spawn a separate process, you spawn a separate Python Interpreter.
-To pass data to another process, it has to be first serialized, so you should be aware
-of the associated overhead.
+In Python, when you spawn a separate process, you spawn a separate python interpreter.
+
+To pass data to another process, it has to be first serialized,
+so you should be aware of the associated serialization overhead.
 
 Prefer pure functions for the ease of parallelization.
 

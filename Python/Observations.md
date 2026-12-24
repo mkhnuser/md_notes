@@ -1,4 +1,4 @@
-# General Observations
+# Observations
 
 ## Check whether a string is a number
 

@@ -4,15 +4,13 @@
 
 The code below ignores swallows the exception if it happens two times in a row.
 
-```
-try:
-    do_something()
-except Exception as e:
     try:
-        do_something_else()
-    except type(e):
-        pass
-```
+        do_something()
+    except Exception as e:
+        try:
+            do_something_else()
+        except type(e):
+            pass
 
 ## Exception Hierarchy
 
@@ -27,8 +25,8 @@ Always consider defining exception hierarchy for your library.
 Note that you can break an exception chain by using `raise ... from None`.
 See Python Cookbook, Recipe 14.9.
 
-The usage of `raise ... from ...` makes your intention clear: you declare that
-you raise one exception from another.
+The usage of `raise ... from ...` makes your intention clear:
+you declare that you raise one exception from another.
 
 ## Links
 

@@ -24,28 +24,22 @@ These notes highlight useful builtins.
       MemoryView allows you to create a slice of a buffer without copying.
       Any further modification of the obtained memory view will modify the original buffer.
 
-## Builtin Types
-
-### Sets and Frozensets
+## Sets and Frozensets
 
 You can use set intersections to exclude curtain keys from a dict:
 
-```
-keys_to_include = {"a", "b", "c"}
-d = {k: outer_dict[k] for k in (outer_dict.keys() & keys_to_include)}
-```
+    keys_to_include = {"a", "b", "c"}
+    d = {k: outer_dict[k] for k in (outer_dict.keys() & keys_to_include)}
 
 Python Cookbook, Chapter 1, contains a lot of examples as the one above.
 
-### Dictionaries
+## Dictionaries
 
 A captain informs: you should not modify a mutable sequence while iterating over it.
 Instead, iterate over a copy:
 
-```
-for k in set(d):
-    del d[k]
-```
+    for k in set(d):
+        del d[k]
 
 ## Links
 

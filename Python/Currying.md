@@ -9,18 +9,13 @@ into a series of functions which accept only one.
 
 The function below is an example of currying:
 
-```
-def box_volume(length):
-    def box_volume_with_len(width):
-        def box_volume_with_len_width(height):
-            return length * width * height
-        return box_volume_with_len_width
-    return box_volume_with_len
+    def box_volume(length):
+        def box_volume_with_len(width):
+            def box_volume_with_len_width(height):
+                return length * width * height
+            return box_volume_with_len_width
+        return box_volume_with_len
 
-```
 
-```
-final_volume = box_volume(3)(4)(5)
-print(final_volume)
-# 60
-```
+    final_volume = box_volume(3)(4)(5)
+    print(final_volume)  # Output: 60.

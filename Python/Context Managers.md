@@ -9,10 +9,8 @@ The primary advantage of using a context manager is to carefully initialize a re
 If an exception occurs, exception type, exception value, and traceback
 are passed to the `__exit__`. If there is no exception, these values are `None`s:
 
-```
-def exit(self, exc_type, exc_value, tb):
-    pass
-```
+    def exit(self, exc_type, exc_value, tb):
+        pass
 
 ## Return truthiness of the __exit__ method
 

@@ -23,18 +23,16 @@ It makes sense, since `iter` function returns an iterator.
 
 * Observe: files in Python are iterators.
 
-## Iterable, Iterator, Generator
-
-### __iter__ dunder method
+## __iter__ dunder method
 
 `__iter__` dunder method must return an iterator.
 
-### Iterable
+## Iterable
 
 Iterable is an object which returns its members one at a time.
 Iterable might implement `__iter__` to return an actual iterator.
 
-### Iterator
+## Iterator
 
 1. Iterator: `__iter__` + `__next__`.
 
@@ -42,7 +40,7 @@ Iterator must implement `__iter__` method which returns
 an iterator object itself, which in turn contains `__next__`
 method which returns a member of the iterator.
 
-In this sense, every Iterator is also an Iterable.
+In this sense, every iterator is also an iterable.
 
 Once `StopIteration` exception is raised by `__next__`,
 every subsequent call to `__next__` has to raise `StopIteration`.
@@ -52,23 +50,23 @@ every subsequent call to `__next__` has to raise `StopIteration`.
 Iterator might also be implemented implicitly using `__getitem__`.
 `__getitem__` is invoked when you use `obj[1]` syntax.
 
-### in and not in, __contains__
+## in and not in, __contains__
 
 In Python, `in` and `not in` are implemented using `__contains__`.
-The method `__contains__` is defined automatically for an iterator;
+The method `__contains__` is defined automatically for an iterator:
 it sequentially scans your sequence.
 
-### Generator
+## Generator
 
 Generator is defined by using `yield` or `yield from` in a function body.
 
 There are:
 
-1. Generator Function;
-2. Generator Object.
+1. Generator function.
+2. Generator object.
 
-Every Generator is an Iterator.
-Every Generator is Iterable.
+Every generator is an iterator.
+Every generator is iterable.
 
 `next` function will:
 
@@ -76,7 +74,7 @@ Every Generator is Iterable.
 2. Return the yield value.
 3. Stop further execution until next `next` is invoked.
 
-### send, throw, close
+## send, throw, close generator methods
 
 Prior to using `send` method of a generator object,
 you have to hit the `yield` by using `next` on the generator object.
@@ -85,15 +83,15 @@ you have to hit the `yield` by using `next` on the generator object.
 `throw(ValueError, 42)` throws an exception at the current `yield` statement.
 `close` raises `GeneratorExit` at the current yield statement.
 
-### return in Generator Function Body
+## return in generator function body
 
 `return 42` raises `StopIteration(42)`.
 Note that you can't catch `return`, whereas you can catch `StopIteration`.
 
-## Async Iterators
+## Async iterators
 
 To implement async iterators, implement a sync `__aiter__` and an async `__anext__`.
-After that, you can use `async for` syntax to iterate over an async iterator.
+You use `async for` syntax with an async iterator to iterate over an async iterator.
 The iteration stops when `StopAsyncIteration` is raised from `__anext__`.
 
 https://realpython.com/python-async-iterators/

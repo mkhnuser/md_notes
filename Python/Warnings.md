@@ -2,5 +2,4 @@
 
 ## Overview
 
-Perhaps, you should issue warnings in your project.
-Consider using `warnings` module.
+Consider the usage of `warnings` module in your project.
