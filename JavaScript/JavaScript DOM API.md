@@ -51,4 +51,5 @@
 
         Sets an arbitrary HTML element attribute.
 
+* `Element.removeAttribute("attrName")`.
 * `Element.appendChild(elementToBeAppended)`.

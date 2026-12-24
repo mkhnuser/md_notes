@@ -1,36 +1,40 @@
 # Browser
 
-## Origin
+## Critical Rendering Path
 
-An origin = a protocol scheme + a host name + a port.
+Critical Rendering Path refers to the process of turning a received HTML file into a page.
 
-## Sandboxing
+https://www.algoexpert.io/frontend/web-dev-fundamentals/how-browsers-render-content
 
-A browser runs a JavaScript code in a sandbox environment:
-permissions have to be explicitly granted to access a user's operating system.
+## Critical Rendering Path Steps
 
-## Same Origin Policy
+1. Parse HTML into DOM and resolve all `img`, `script`, etc. requests.
 
-Local storage, session storage, and IndexedDB are per origin.
-No origin can access another origin's data.
-Understand: cookies have a different notion of origin.
+        This happens in a precisely one thread.
+        Also: see how a preload scanner is used in this process.
 
-## Cookies
+2. Parse CSS into CSS object model: CSSOM tree.
+3. Combine DOM and CSSOM into a render tree.
 
-Cookies introduce the concept of a state to the HTTP protocol.
-Cookies can be set both on a frontend and on a backend.
-Use two-factor authentication to protect your app from session hijacking.
+        All head elements are not in this tree.
+        All elements which are hidden are not in this tree.
+        Every element of this tree contains its styling information.
 
-## Strict Transport Security
+4. Layout the render tree on a user's screen.
+5. Paint the render tree.
 
-String Transport Security says to a browser to always upgrade to HTTPS.
+https://www.algoexpert.io/frontend/web-dev-fundamentals/how-browsers-render-content
 
-## CSP
+## Preload Scanner
 
-Content Security Policy might mitigate XSS attack.
+Preload scanner scans an HTML document and makes necessary network requests for:
 
-## CSRF attack
+* `script`.
+* `img`.
+* `link`.
 
-A CSRF attack often relies on cookies:
-a browser has to automatically send authentication credentials during an attack.
-To mitigate this attack, use anti-CSRF token and configure cookies to `SameSite`.
+By the time the main HTML parser encounters these tags,
+their content is or will be available because of the preload scanner.
+
+https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work#preload_scanner
+https://www.algoexpert.io/frontend/web-dev-fundamentals/how-browsers-render-content
