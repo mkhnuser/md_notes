@@ -27,7 +27,7 @@ Suppose you are given the following HTTP request:
       Some-Header: two\r\n
       Some-Header: three\r\n\r\n
 
-Then, according to HTTP RFC, after the headers parsing, you should concatenate these values:
+Then, according to the HTTP RFC, after the headers parsing, you should concatenate these values:
 
       Some-Header: one, two, three
 

@@ -114,6 +114,7 @@ A Day Plan:
 * "Just use Postgres" book. -- Finish after Crypto book.
 
 ! After projects, Algoexpert.
+! Examine your Udemy courses: Redis, Elastic, OpenTelemetry, JS algos.
 
 master.dev Plan:
 
