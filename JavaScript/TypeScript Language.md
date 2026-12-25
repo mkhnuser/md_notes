@@ -6,6 +6,34 @@ TypeScript is a syntactic superset of JavaScript.
 
 https://www.typescriptlang.org/docs/handbook/intro.html
 
+## Type Declarations
+
+TypeScript `*.d.ts` files contain only type declarations,
+they are not converted to JavaScript and can be installed separately:
+
+    npm i lodash
+    npm i @types/lodash
+
+## Definitely Typed Project
+
+Definitely Typed Project contains types for plain untyped JavaScript libraries.
+
+https://github.com/definitelytyped/definitelytyped
+
+## TypeScript and Modules
+
+Just as the JavaScript specification for a module,
+TypeScript expects `import`, `export`, or a top-level `await`.
+If none of these keywords are present, the file is a script, and not a module.
+
+Recall: the content of multiple `<script>` tags share a global namespace,
+if no `type="module"` attribute is present.
+
+Once you've used modules in TypeScript, ensure that `<script>` contains `type="module"` attribute.
+
+https://www.typescriptlang.org/docs/handbook/2/modules.html#non-modules
+https://www.udemy.com/course/learn-typescript/learn/lecture/32765512#overview
+
 ## Literal Types
 
 The following syntax allows one to create a literal type:
@@ -90,21 +118,6 @@ https://master.dev/courses/typescript-v4/constructables-function-overloads/
 
 https://master.dev/courses/typescript-v4/this-types/
 
-## Type Narrowing
-
-An object may be of multiple possible types.
-You will want to narrow its type: that's what we call a type narrowing.
-
-## Type Guards
-
-Type guards is a mechanism of achieving type narrowing in TypeScript.
-
-## in Operator Type Narrowing
-
-Given an object, one can check a key in this object to narrow its type.
-
-https://www.udemy.com/course/learn-typescript/learn/lecture/32687128#overview
-
 ## Type Predicates Type Narrowing
 
 Type predicates are a wonderful way to ensure that an object is of a specific type.
@@ -112,3 +125,12 @@ Type predicates are an example of a type narrowing.
 
 https://www.udemy.com/course/learn-typescript/learn/lecture/32687134#overview
 https://master.dev/courses/typescript-v4/type-guards/
+
+## Utility Types
+
+# TODO: Examine it further.
+
+Utility types are predefined generics which allow you to eliminate code duplication.
+
+https://www.youtube.com/watch?v=K01hLNDdqg4
+https://www.typescriptlang.org/docs/handbook/utility-types.html

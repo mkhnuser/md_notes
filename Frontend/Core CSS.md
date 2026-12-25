@@ -4,6 +4,14 @@
 
 Here I note CSS fundamentals.
 
+## Starting a new CSS file
+
+Important considerations for starting a CSS project:
+
+1. Reset all margins, paddings, etc for manual control.
+2. Use `box-sizing: border-box`.
+3. Use responsive CSS units.
+
 ## Cascading
 
 Style sheets are cascading: each next stylesheet overrides the previous one.

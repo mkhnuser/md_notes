@@ -20,7 +20,6 @@ https://master.dev/courses/fullstack-app-codex/
 https://master.dev/courses/blazingly-fast-js/
 https://frontendmasters.com/courses/permission-systems/
 https://frontendmasters.com/courses/realtime/
-https://frontendmasters.com/courses/mongodb/
 https://frontendmasters.com/courses/vite/
 https://master.dev/courses/servers-node-js/
 https://master.dev/courses/javascript-new-hard-parts/
@@ -170,7 +169,6 @@ SQL: 10 опасных ошибок
 Окей, так что взломал AI в криптографии?
 Безопасность веб-приложений: SOP, CORS, XSS, цифровые подписи и хэш-суммы
 Как работает VPN?
-Защита веб-приложений: JWT, OAuth, двухфакторная аутентификация
 
 Работа в IT: семь резюме одновременно?
 

@@ -1,16 +1,4 @@
-# Development Flow
-
-## Overview
-
-Here various development flows.
-
-## Starting a new CSS file
-
-Important considerations for starting a CSS project:
-
-1. Reset all margins, paddings, etc for manual control.
-2. Use `box-sizing: border-box`.
-3. Use responsive CSS units.
+# Development Flows
 
 ## Vanilla TypeScript Project
 
@@ -19,14 +7,20 @@ Important considerations for starting a CSS project:
         npm init -y
         npm install --save-dev typescript
 
-2. Populate TypeScript config.
+2. Populate the TypeScript config.
 3. Use `tsc --watch`.
 4. Run a local Python server to prevent CORS errors:
+
+        When you open a file directly (file:/// scheme), a browser creates an opaque origin.
+        Then, when you request a different file, the file will have a different opaque origin.
+        Therefore, the browser triggers a CORS error.
+        So, use:
 
         python3 -m http.server 8000
 
         Alternatively, a node `live-server` package can be used.
+        Alternatively, Vite can be used.
 
 5. Reload the browser manually so that a page is refreshed.
 
-      To prevent the manual reload, use Vite.
+        Alternatively, Vite can be used.
