@@ -110,3 +110,6 @@ Note: be sure to save compute parameters and salt along with the derived key.
 Usually, a derived key will contain all the necessary information.
 
 See "Practical Cryptography in Python", Chapter 2, Hashing.
+
+See "Practical Cryptography in Python",
+Chapter 7, More Symmetric Crypto: Authenticated Encryption and Kerberos.

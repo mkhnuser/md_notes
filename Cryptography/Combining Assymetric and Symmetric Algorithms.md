@@ -109,7 +109,7 @@ Challenge-Response protocols allow one party to verify that another party:
 See notes on digital certificates.
 See "Practical Cryptography in Python", Chapter 6, Combining Asymmetric and Symmetric Algorithms.
 
-## Real-world symmetric key generation
+## Real-world symmetric key exchange
 
 Understand: modern TLS generate two symmetric keys for a dull-duplex communication
 between two communication parties:

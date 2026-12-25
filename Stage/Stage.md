@@ -155,8 +155,6 @@ Tell them about module caching and a possibility of hot reloading.
 # NOTE: Reinventing the wheel and not utilizing C built-in functions for optimized performance.
 # NOTE: You are not embracing Python's philosophy and try to make Java out of it.
 
-Работа в IT: семь резюме одновременно?
-
 Проектируем HTTP REST API: HATEOAS, версионирование, защита
 Гексагональная архитектура: Hexagonal, Repository, Unit of Work
 Отказоустойчивая архитектура: Retries, Circuit Breaker, Backpressure
@@ -166,10 +164,15 @@ SQL: 10 опасных ошибок
 Хеширование: пароли, SHA256, bcrypt, argon, соль
 Симметричное шифрование: AES, ключи, файлы
 Ассиметричное шифрование: RSA, PEM, схемы генерации ключей
-Цифровые подписи и сертификаты: HMAC, Signatures, Certificates
+Цифровые подписи и сертификаты: HMAC, подписи, сертификаты
+Как работает HTTPS + SSL/TLS?
 Подключаем TLS-сертификат: CA, HTTPS, nginx
+Окей, так что взломал AI в криптографии?
+Безопасность веб-приложений: SOP, CORS, XSS, цифровые подписи и хэш-суммы
+Как работает VPN?
+Защита веб-приложений: JWT, OAuth, двухфакторная аутентификация
 
-Безопасность веб-приложений: SOP, CORS, CSP, цифровые подписи и хэш-суммы
+Работа в IT: семь резюме одновременно?
 
 PostgreSQL: архитектура, WAL, Shared Buffers
 PostgreSQL: транзакции, ACID, MVCC, изоляция, блокировки
