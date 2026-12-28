@@ -1,8 +1,19 @@
 # Design CSS
 
-## Overview
+## anchor tag styling
 
-Here I note my observations on how to write beautiful CSS.
+To style links, remember this mnemonic: **L**o**V**e **F**ears **HA**te:
+a:link, a:visited, a:focus, a:hover, a:active.
+
+# NOTE: Consider the usage of focus-visible instead of a focus?
+
+https://master.dev/courses/css-fundamentals/pseudo-classes/
+
+## background-image & background-color
+
+When you use `background-image` or `background-color` properties,
+their values occupy a so-called filling area of a given element,
+and the filling area is an area calculated as content + padding + border.
 
 ## Background images for styling
 

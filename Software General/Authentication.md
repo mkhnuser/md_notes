@@ -1,8 +1,6 @@
-# Authentication and Authorization
+# Authentication
 
-## OAuth Standard
-
-### OAuth2 Password Bearer Auth
+## OAuth2 Password Bearer Auth
 
 You want to authenticate user so that it can access some protected endpoints.
 You've decided to use OAuth2 for this, where Auth stands for authorization.

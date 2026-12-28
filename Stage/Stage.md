@@ -159,7 +159,9 @@ Tell them about module caching and a possibility of hot reloading.
 Отказоустойчивая архитектура: Retries, Circuit Breaker, Backpressure
 Проектируем сложную схему данных в PostgreSQL: JSON, даты, индексы
 SQL: 10 опасных ошибок
+Пишем ванильный фронтенд: HTML, CSS, TypeScript, соединяем с бекендом
 
+Python vs JavaScript: сравниваем и выбираем, что учить
 Хеширование: пароли, SHA256, bcrypt, argon, соль
 Симметричное шифрование: AES, ключи, файлы
 Ассиметричное шифрование: RSA, PEM, схемы генерации ключей

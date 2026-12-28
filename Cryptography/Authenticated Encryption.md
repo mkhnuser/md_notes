@@ -55,3 +55,10 @@ Understand: the maximum amount of encrypted data with AES-GCM is 64GiB.
 
 See "Practical Cryptography in Python",
 Chapter 7, More Symmetric Crypto: Authenticated Encryption and Kerberos.
+
+## Kerberos
+
+# TODO: Investigate deeper.
+
+See "Practical Cryptography in Python",
+Chapter 7, More Symmetric Crypto: Authenticated Encryption and Kerberos.

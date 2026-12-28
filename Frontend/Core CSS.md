@@ -1,72 +1,90 @@
 # Core CSS
 
-## Overview
+## CSS resets: starting a new CSS file
 
-Here I note CSS fundamentals.
-
-## Starting a new CSS file
-
-Important considerations for starting a CSS project:
-
-1. Reset all margins, paddings, etc for manual control.
+1. Reset all margins, paddings, etc. for manual control.
 2. Use `box-sizing: border-box`.
 3. Use responsive CSS units.
 
 ## Cascading
 
-Style sheets are cascading: each next stylesheet overrides the previous one.
+Each next stylesheet overrides the previous one:
 
-1. User-agent stylesheet (browser stylesheet);
-2. User-specific stylesheet;
+1. User-agent stylesheet (a default browser stylesheet).
+2. User-specific stylesheet.
 3. Site's author's stylesheet.
+
+## Interesting Selectors
+
+1. A compound selector:
+
+        A compound selector selects an element which has all the specific classes, ids, etc.:
+
+        .classNameOne.classNameTwo.classNameThree
+        .classNameOne#uniqueElementId
+
+2. A descendant combinator selector:
+
+        .className .anyNestedChild
+
+3. A child combinator selector:
+
+        .className > .nestedImmediateChild
+
+4. A subsequent-sibling combinator selector:
+
+        .className ~ .anySubsequentSibling
+
+5. A next-sibling combinator selector:
+
+        .className + .nextImmediateSibling
+
+6. An attribute selector:
+
+        ...
+
+Note: modern CSS can be nested.
+
+https://master.dev/courses/css-fundamentals/compound-descendant-selectors/
+https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators
 
 ## Selector Specificity
 
-Here is a rough order of selector specificity in CSS from highest priority to the lowest:
+CSS computes a selector specificity following a math formula:
+https://specificity.keegan.st/
+Roughly, here is how CSS applies selectors, from highest to lowest priority:
 
-1. !important;
-2. inline style;
-3. id;
-4. (not all!) pseudo-classes;
-5. classes;
-6. element selector;
+1. !important.
+2. inline style.
+3. id.
+4. some, but not all pseudo classes.
+5. classes.
+6. element selector.
 7. universal selector.
+
+## Multiple Selectors with the same specificity
 
 If you've got multiple selectors with the same specificity, the last one applies.
 
+## CSS colors
+
+You should prefer `hsl` function in most cases.
+
+https://master.dev/courses/css-fundamentals/css-colors/
+
 ## Pseudo Classes and Pseudo Elements
 
-* `:` for classes;
-* `::` for elements;
+* Use `:` for pseudo classes.
+* Use `::` for pseudo elements.
 
-To style links, remember this mnemonic: **L**o**V**e **F**ears **HA**te:
-a:link, a:visited, a:focus, a:hover, a:active.
-
-Hover pseudo-class does not work on mobile devices, so use it only for some optional styling.
-
-## CSS Units
-
-Here is a rough recommendation for choosing CSS units:
-
-* Use `%` or `vh`, `vw` for width and height;
-* Use `ch` to limit the length of paragraphs on your page.
-* Use `rem` and `em` for margins, paddings, and font sizes. Use `px` as a last resort.
-* Use `px` for shadows.
-
-Usually, `16px` is the default font size. You can adjust it by using:
-
-    html {
-      font-size: 24px;
-    }
-
-So, `1rem` becomes `24px`.
+https://master.dev/courses/css-fundamentals/pseudo-classes/
 
 ## Display Property
 
 Here are three possible values for `display` property:
 
-* inline;
-* inline-block;
+* inline.
+* inline-block.
 * block.
 
 `inline` elements only occupy the width and height of their content.
@@ -79,22 +97,23 @@ compared to `block` elements, but can have `width` and `height` set.
 
 Content -> padding -> border -> margin.
 
+## Margin
+
 Some examples of margins:
 
-* margin: top right bottom left;
-* margin: vertical horizontal;
+* margin: top right bottom left.
+* margin: vertical horizontal.
 * margin: 2rem auto.
 
       Centers horizontally.
 
-You can use negative margins, by the way.
+You can use negative margins.
 
 ## Vertical Margin Collapsing
 
-Remember about vertical (top-bottom) margin collapsing in CSS:
+Remember about vertical margin collapsing in CSS:
 the resulting vertical margin is the biggest one.
-
-Observe: horizontal margins do, in fact, add up.
+Understand: horizontal margins do, in fact, add up!
 
 ## Box sizing
 
@@ -114,11 +133,27 @@ When `box-sizing: border-box` is set,
 the total (rendered width) takes into account padding and border,
 and so the content of an element itself may shrink so that an element fits in a container.
 
-## background-image & background-color
+## Inheritance
 
-When you use `background-image` or `background-color` properties,
-their values occupy a so-called filling area of a given element,
-and the filling area is an area calculated as content + padding + border.
+Some CSS properties are inherited and some are not.
+Many form elements don't inherit other CSS properties, but you can change that:
+
+    input,
+    select,
+    textarea,
+    button {
+      font: inherit;
+    }
+
+https://master.dev/courses/css-fundamentals/inheritance/
+
+## visibility and display
+
+`visibility: hidden` hides an element: the element still takes up space in the layout.
+
+`display: none` completely removes an element from the DOM:
+the element does not take up any space in the layout,
+and so the surrounding elements are rearranged.
 
 ## position
 
@@ -129,37 +164,19 @@ and the filling area is an area calculated as content + padding + border.
 Stacking context and Z index allow you to control the layering of elements.
 Z indexes are scoped to Stacking Contexts.
 
-## Inheritance
-
-Some properties are inherited and some are not. You can control inheritance.
-
-## visibility and display
-
-`visibility: hidden` hides an element: it still takes up space in the DOM.
-`display: none` completely removes an element: it does not take up any space.
-
-## Content layout
-
-To lay out content, one uses float, flexbox, and grid.
-
 ## Flexbox
 
-Flexbox has the concept of main-axis and cross-axis.
-You can change the direction of these axes.
+Flexbox has the concept of a main axis and a cross axis.
+When `flex-direction: row`, a main axis is left-to-right in most circumstances.
 
 Props related to the Main Axis (or rows in grid):
 
-* flex-direction;
-* justify-*;
+* justify-*.
 
 Props related to the Cross Axis (or columns in grid):
 
-* align-*;
-
-https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+* align-*.
 
 ## Grid
 
 Grid only uses column axis and row axis, and you cannot change the direction of those.
-
-https://css-tricks.com/complete-guide-css-grid-layout/

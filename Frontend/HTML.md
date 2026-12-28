@@ -1,5 +1,11 @@
 # HTML
 
+## anchor tag with a permalink
+
+`a` tag may point to an element with a specific id.
+
+      <a href="#docs">Project Documentation</a>
+
 ## script tag
 
 You usually put the script tag in the head of the document.
