@@ -146,6 +146,7 @@ See "Practical Cryptography in Python", Chapter 8, TLS Communications.
 
         Just as a TLS server certificate, but for a client.
         # TODO: Investigate how it's used in VPNs.
+        # TODO: Investigate mutual TLS (mTLS).
 
 * Code-signing certificate.
 
@@ -158,3 +159,97 @@ PGP is an alternative to a Certificate Authority which introduces a web of trust
 
 https://en.wikipedia.org/wiki/Key_signing_party
 https://en.wikipedia.org/wiki/Web_of_trust
+
+## The reason for a TLS protocol
+
+TCP/IP protocol suite doesn't sutisfy any of the main three cryptographical properties.
+There is no confidentiality, authenticity, and integrity.
+
+## TLS protocol versions
+
+Be careful to differentiate between version 1.2 and 1.3 of TLS.
+
+## TLS considerations
+
+1. TLS distinguishes between DH and DHE.
+
+See "Practical Cryptography in Python", Chapter 8, TLS Communications.
+
+## TLS 1.2 handshake
+
+Understand: TLS 1.2 handshake and TLS 1.3 handshake differ.
+
+1. A client sends an introductory client hello to a server.
+
+        A hello includes client's TLS configuration and nonce.
+        A list of cryptographical protocols for a server to choose is also included.
+
+        Here is an example of what a server may choose:
+        TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384, where:
+
+        TLS is a protocol name.
+        ECDHE is a protocol for a symmetric key generation.
+        ECDSA is a protocol for authenticating key derivation process.
+        AES256 in CBC mode is a symmetric encryption algorithm.
+        SHA384 will be used in multiple places:
+
+        1. SHA384 will be used for with a KDF during a session key agreement.
+        2. SHA384 will be used for HMAC-SHA384 for messages encrypted with AES.
+
+2. If the server supports some client's protocol suite, its response will include:
+
+        1. Server hello which includes the server's nonce.
+        2. The certificate chain or the server's certificate.
+
+        3. The server decides:
+
+        If DH or DHE key exchange is used,
+        the server sends its portion of the DH exchange.
+        If RSA is used, the server does nothing in this regard.
+
+        4. A finished message: an end-of-message marker.
+
+3. A potential client certificate authentication happens.
+4. A PMS is derived.
+5. The client sends `ChangeCipherSpec`: all communication from the client is encrypted now.
+6. The server sends `ChangeCipherSpec`: all communication from the server is encrypted now.
+7. A master secret is derived.
+8. A symmetric session key is derived from the master secret.
+
+See "Practical Cryptography in Python", Chapter 8, TLS Communications.
+
+## TLS Client Authentication
+
+In most common TLS configurations,
+only a server's authentication is done by verifying its certificate,
+and a client will not send its certificate unless a server explicitly requests one.
+
+Usually, a client authenticates itself with a (username, password) pair,
+and so no certificate is needed.
+
+Mutual TLS (mTLS) can be used for a client authentication.
+
+# TODO: Read https://en.wikipedia.org/wiki/Mutual_authentication.
+
+See "Practical Cryptography in Python", Chapter 8, TLS Communications.
+
+## TLS 1.2 Session Key Derivation
+
+A premaster secret (PMS) has to be shared between a client and a server.
+The PMS and other non-secret data are used to generate a master secret,
+which will be used to generate all necessary symmetric session keys.
+
+See "Practical Cryptography in Python", Chapter 8, TLS Communications.
+
+In particular,
+see "Practical Cryptography in Python", Chapter 8, TLS Communications,
+on discussion of the superiority of DHE over RSA.
+
+## TLS 1.3
+
+TLS 1.3 only allows you to use only five AEAD ciphers.
+TLS 1.3 doesn't allow RSA for a key transport.
+TLS 1.3 requires only one network round-trip,
+which is a great performance win for HTTP.
+
+See "Practical Cryptography in Python", Chapter 8, TLS Communications.
