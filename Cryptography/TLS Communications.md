@@ -83,7 +83,7 @@ See "Practical Cryptography in Python", Chapter 8, TLS Communications.
         Furthermore, when a leaf certificate is created,
         a reference to a certificate up the chain is created.
 
-        Additionaly, X.509 v3 extension options are added.
+        Additionally, X.509 v3 extension options are added.
 
 See "Practical Cryptography in Python", Chapter 8, TLS Communications.
 
@@ -115,6 +115,22 @@ and many browsers consult operating system level certificates during a certifica
 See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures, and Certificates.
 See "Practical Cryptography in Python", Chapter 8, TLS Communications.
 
+## How does a client validate a chain of certificates?
+
+Suppose a server presents a client a chain of certificates.
+Then a client ensures that:
+
+1. The host name matches the subject's common name or alternate name.
+2. No certificate is expired.
+3. No certificate is revoked.
+4. The issuer of the certificate is the subject of the next certificate up the chain.
+
+        Except for the root certificate which is self-signed.
+
+5. Certificate limitations are cheched.
+
+        For example, a leaf certificate can't usually be used to sign other certificates.
+
 ## Challenge-Response Protocols
 
 Suppose a TLS handshake happens.
@@ -137,7 +153,30 @@ See "Practical Cryptography in Python", Chapter 5, Message Integrity, Signatures
 A digital certificate can be revoked by a CA using the certificate's serial number field.
 Therefore, CA mustn't reuse serial numbers and must keep a list of serial numbers in use.
 
+Historically, there were two ways to see if a certificate has been revoked:
+
+1. CRL.
+
+        If a certificate is to be revoked, the CA updates certificate revocation list, CRL.
+        Then, a TLS implementation validates a certificate against an obtained CRL.
+
+        Understand: CRL is a large file and consumes a lot of bandwidth to download.
+
+2. OCSP.
+
+        Online Certificate Status Protocol is an online server usually managed by CA.
+        When OCSP is used, the revocation status is checked online.
+
+        Understand: it introduces latency. Additionally,
+        some browsers assume that the certificate is valid if an OCSP server doesn't respond.
+
+However, in practice, those methods are rarely used.
+
 See "Practical Cryptography in Python", Chapter 8, TLS Communications.
+
+In particular,
+see "Practical Cryptography in Python", Chapter 8, TLS Communications,
+on DigiNotar hack.
 
 ## Certificate use cases
 
@@ -228,8 +267,7 @@ Usually, a client authenticates itself with a (username, password) pair,
 and so no certificate is needed.
 
 Mutual TLS (mTLS) can be used for a client authentication.
-
-# TODO: Read https://en.wikipedia.org/wiki/Mutual_authentication.
+mTLS is a part of a more general concept called mutual authentication.
 
 See "Practical Cryptography in Python", Chapter 8, TLS Communications.
 
@@ -251,5 +289,14 @@ TLS 1.3 only allows you to use only five AEAD ciphers.
 TLS 1.3 doesn't allow RSA for a key transport.
 TLS 1.3 requires only one network round-trip,
 which is a great performance win for HTTP.
+
+See "Practical Cryptography in Python", Chapter 8, TLS Communications.
+
+See https://docs.python.org/3/library/ssl.html#tls-1-3,
+which contains link to useful TLS learning resources.
+
+## TLS 1.3 handshake
+
+Understand: TLS 1.2 handshake and TLS 1.3 handshake differ.
 
 See "Practical Cryptography in Python", Chapter 8, TLS Communications.
