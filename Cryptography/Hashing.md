@@ -2,8 +2,8 @@
 
 ## Objectives
 
-Hashing allows one to achieve data integrity through a one-way transformation.
-In this way, you create a fingerprint of your data.
+Hashing produces a fingerprint of data.
+The fingerprint is used to verify data integrity against a trusted reference digest.
 
 ## Hash Functions
 
@@ -28,42 +28,43 @@ See "Practical Cryptography in Python", Chapter 2, Hashing.
 
 ## Cryptographic Hash Functions
 
-Cryptographic hash functions
-extend the requirements imposed by plain hash functions as follows:
+Cryptographic hash functions extend plain hash functions as follows:
 
 * Preimage resistance:
 
-      Given a cryptographic hash function output,
-      it should be extremely hard to obtain an input which was used.
-      An input can obviously be any binary sequence of data: files, images, numbers, etc.
+      Given digest, it should be ideally impossible to find any input which maps to the digest.
 
 * Second-preimage resistance:
 
-      Given a cryptographic hash function output, and even if one preimage becomes known,
-      it should be still extremely hard to find another preimage.
+      Suppose a digest is given.
+      Suppose further that any input which maps to the digest is found.
+      Then it should be still extremely hard to find any other preimage which maps to the digest.
 
 * Collision resistance:
+
+      It should be hard to find x != y such that the digest of x equals the digest of y.
 
 See "Practical Cryptography in Python", Chapter 2, Hashing.
 
 ## MD5
 
-MD stands for a message digest, which is the same as a message hash.
-MD5 algorithm produces an integer which occupies 16 bytes or 128 bits of RAM.
+MD stands for a message digest.
+MD5 algorithm produces an integer of 128 bits.
 Common uses of MD5 are file checksums to ensure their integrity: `md5sum`.
+MD5 is no longer secure since its collision resistance is broken.
 
 See "Practical Cryptography in Python", Chapter 2, Hashing.
 
 ## SHA1
 
-SHA1 algorithm produces an integer which occupies 20 bytes or 160 bits of RAM.
+SHA1 algorithm produces an integer of 160 bits.
+SHA1 is no longer secure since its collision resistance is broken.
 
 See "Practical Cryptography in Python", Chapter 2, Hashing.
 
 ## SHA256
 
-SHA256 algorithm produces an integer which occupies 32 bytes or 256 bits of RAM.
-SHA256 is the recommended default for hashing, though sometimes a KDF has to be used.
+SHA256 algorithm produces an integer of 256 bits.
 
 See "Practical Cryptography in Python", Chapter 2, Hashing.
 
@@ -77,39 +78,42 @@ ideally, for a small input change, around 50% of output bits have to be altered.
 Salt is a unique sequence which is added to a password before hashing.
 Salt prevents a reverse table lookup attack.
 
-One should create salt on a per-user basis
-so that when two users have the same passwords, their hashes are different.
+One should create salt on a per password-hashing basis,
+so that when two users have the same passwords,
+the digests are different.
 
-So, one might store the following record in a database:
-
-      u, s, H(p + s)
-
-Where `u` is a user id, `p` is a password and `s` is a per-user salt value.
-
-An example password hashing flow:
+## Password Hashing Flow without KDF
 
 1. Obtain user id.
 2. Just right before hashing, generate salt.
 3. Hash the password with salt.
 4. Store user id, salt, hashed password.
 
-Observe: consider the usage of a KDF for passwords.
-Observe: some high-level libraries generate salt for you automatically.
+So, one stores the following record in a database:
+
+      u, s, H(p + s)
+
+Where `u` is a user id, `p` is a password, and `s` is a per password-hashing salt value.
+
+Important: always use KDFs for password hashing.
 
 See "Practical Cryptography in Python", Chapter 2, Hashing.
 
 ## Key Derivation Functions
 
-Key derivation functions require a compute power to generate passwords.
-The purpose of a KDF is to prevent GPU/ASIC accelerated brute force attacks.
-The derived key means the same as a hash when it comes to a password protection.
+A key derivation function derives cryptographic key from its input.
 
-Examples of key derivation functions are: PBKDF2, scrypt, bcrypt, argon2id.
+## Password-based Key Derivation Functions
 
-Note: be sure to save compute parameters and salt along with the derived key.
-Usually, a derived key will contain all the necessary information.
+Password-based KDFs require computational resources to make brute force attacks expensive.
+Examples of password-based key derivation functions are: PBKDF2, scrypt, argon2id.
+
+Password hashing flow is almost identical to the plain hashing strategy.
+Be sure to save compute parameters and salt along with the derived key:
+
+      u, s, KDF(p, s, params) params
 
 See "Practical Cryptography in Python", Chapter 2, Hashing.
-
 See "Practical Cryptography in Python",
-Chapter 7, More Symmetric Crypto: Authenticated Encryption and Kerberos.
+Chapter 7,
+More Symmetric Crypto: Authenticated Encryption and Kerberos.

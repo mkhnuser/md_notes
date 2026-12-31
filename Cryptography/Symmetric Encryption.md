@@ -3,13 +3,19 @@
 ## Overview
 
 Symmetric Encryption can be summarized as: one shared key, two sides of communication.
+In modern practice, a protocol will derive two separate keys for each communication direction.
 
 ## Block ciphers and stream ciphers
 
-Blocks ciphers encrypt data in blocks, and blocks must be full,
-whereas stream ciphers can encrypt data one byte at a time.
+Blocks ciphers encrypt data in blocks,
+whereas stream ciphers encrypt a continuous stream of data.
+Some block ciphers require padding.
 
 See "Practical Cryptography in Python", Chapter 3, Symmetric Encryption: Two Sides, One Key.
+
+## Padding Usage
+
+Padding is added before the encryption and is removed after decryption.
 
 ## AES
 
@@ -21,50 +27,42 @@ See "Practical Cryptography in Python", Chapter 3, Symmetric Encryption: Two Sid
 
 ## AES modes
 
-1. Electronic code book (ECB).
-
-        The mode is not safe anymore and it shouldn't be used.
-        ECB operates on blocks of 16 bytes and requires padding.
-
-2. Cipher block chaining (CBC).
-
-        CBC operates on blocks of 16 bytes and requires padding.
-        In addition to a key, an initialization vector has to be provided.
-
-3. Counter mode (CTR).
+AES operates in many modes, some of which are inadequete in modern practice.
 
 See "Practical Cryptography in Python", Chapter 3, Symmetric Encryption: Two Sides, One Key.
 
-## Padding
-
-Padding is added before the encryption and is removed after decryption.
-
 ## AES ECB mode
 
-ECB mode treats blocks of plaintext independently,
-the whole message has to be a multiple of 16 bytes in size,
-and so the padding has to be applied.
-
-Because of the block-to-ciphertext deterministic nature,
-it's possible to test AES implementation using "known answer tests" - KATs:
+ECB mode breaks plaintext into blocks of 16 bytes.
+Given identically aligned blocks of plaintext data, the same ciphertext is produced.
+Because of this, it's possible to test your AES implementation using known answer tests:
 https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/aes/KAT_AES.zip
 
-Since ECB mode treats each plaintext block independently,
-and since it generates deterministic ciphertext output for a given plaintext block,
-and so if two separate messages contain two large identical parts,
-their obtained ciphertext will be almost identical and therefore not secure:
-a cut-and-paste attack is possible.
+Because of the ECB mode predictable nature, a cut-and-paste attack is possible.
+A cut-and-paste attack relies on two almost identical plaintexts,
+which produces two almost identical ciphertexts.
 
 Observe: a cut-and-paste attack introduces the need for a message integrity checks.
+
+## AES ECB mode consequences
 
 Disadvantages of an ECB mode force us to think of a way to:
 
 1. Encrypt the same messages each time in a different way.
-2. Eliminate predictable patterns between blocks.
+
+        The concept of initialization vector appears.
+
+2. How do you eliminate predictability between blocks?
+
+        AES CTR mode to the rescue.
 
 To resolve the disadvantages of AES ECB mode, AES CBC mode can be used.
 
 See "Practical Cryptography in Python", Chapter 3, Symmetric Encryption: Two Sides, One Key.
+
+## AES and IV usage
+
+While AES always needs a key, the usage of IV depends on the mode.
 
 ## The Kerckhoff’s principle
 
@@ -72,10 +70,10 @@ A cryptographic system must be secure even if it's implementation is known.
 
 See "Practical Cryptography in Python", Chapter 3, Symmetric Encryption: Two Sides, One Key.
 
-## XOR properties
+## XOR self-inverse property
 
-An identity property: `(A XOR B) XOR B = A`.
-An identity property has a wonderful application in AES CBC mode.
+A self-inverse property: `(A XOR B) XOR B = A`.
+A self-inverse property has a wonderful application in AES.
 
 See "Practical Cryptography in Python", Chapter 3, Symmetric Encryption: Two Sides, One Key.
 
@@ -85,13 +83,12 @@ AES CBC mode, just as ECB mode, operates on blocks of 16 bytes.
 AES CBC mode relies on the XOR operator and an initialization vector - an IV.
 In particular, a XOR operator identity property is used.
 
-While AES always needs a key, the usage of IV depends on the mode.
+## AES CBC mode operation
 
 Here is an outline of how this mode works for encryption:
 
-1. Obtain a block of plaintext data.
-2. XOR the block of plaintext data with a previously encrypted block.
-3. Encrypt the result of the XOR operation.
+1. XOR the current block of plaintext data with a previously encrypted block.
+2. Encrypt the result of the XOR operation.
 
 Here is an outline of how this mode works for decryption:
 
@@ -101,16 +98,9 @@ Here is an outline of how this mode works for decryption:
 
 If a previous encryption block is not available, an initialization vector is used instead.
 
-In this way, in CBC mode you encrypt and obtain after decryption an "intermediate" block,
-a block which was obtained with the XOR operator, and so to obtain an original block of data,
-you have to reverse the XOR operator by relying on its identity property.
-
-Modern cryptography libraries provide convenient abstractions for an AES CBC mode,
-so one only needs to provide an IV.
-
 See "Practical Cryptography in Python", Chapter 3, Symmetric Encryption: Two Sides, One Key.
 
-## AES CBC mode Initialization Vectors
+## AES CBC mode and Initialization Vectors
 
 In AES CBC mode,
 initialization vectors are 16 bytes long,
@@ -120,7 +110,8 @@ See "Practical Cryptography in Python", Chapter 3, Symmetric Encryption: Two Sid
 
 ## Initialization Vectors Security
 
-Unlike an encryption key, initialization vectors shouldn't be kept secret,
+Unlike an encryption key,
+initialization vectors shouldn't be kept secret,
 they can be publicly known and potentially be sent over an unencrypted communication channel.
 
 However, there should never be identical (key, IV) pair per two distinct messages.
@@ -133,8 +124,8 @@ See "Practical Cryptography in Python", exercise 3.10, on the important of a per
 
 AES in CTR mode turns AES into a stream cipher.
 
-1. Consecutively, one encrypts a (counter + IV) and XORs a block of data to obtain a ciphertext.
-2. Consecutively, one decrypts a ciphertext by XORing a block of ciphertext with an encrypted (counter + IV).
+1. One encrypts a (counter + IV) and XORs a block of data to obtain a ciphertext.
+2. One decrypts a ciphertext by XORing a block of ciphertext with an encrypted (counter + IV).
 
 Note: encryption and decryption is the same and relies on XOR's identity property.
 Note: because of the nature of the XOR operator, no block padding is needed.
@@ -146,6 +137,6 @@ See "Practical Cryptography in Python", Chapter 3, Symmetric Encryption: Two Sid
 ## Key generation
 
 Randomness != pseudorandomness.
-Seeds can unsafe.
+Seeds be can unsafe.
 
 See "Practical Cryptography in Python", Chapter 3, Symmetric Encryption: Two Sides, One Key.

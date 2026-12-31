@@ -42,12 +42,18 @@ Spec-driven development is useful for:
         Mock servers allow you to serve fake data.
         Clients can starts consume your API while you are developing the backend.
 
+* Automatic hypothesized testing.
+
+        See your notes on hypothesized testing for more information.
+
 https://github.com/APIs-guru/graphql-faker
+
 See "Microservices API", 9.1 Running a GraphQL mock server.
 
 ## OpenAPI specification
 
 OpenAPI uses JSON schema to describe API entities.
+
 See "Microservices API", chapter Documenting REST APIs with OpenAPI.
 
 ## Schema extra fields

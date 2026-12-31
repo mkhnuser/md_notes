@@ -27,6 +27,7 @@ See "Microservices API", 11.4.3 Adding CORS middleware.
 
 ## User to resource association
 
-To understand how to associate a user with the resources they own:
-see "Microservices API", 11.5.1 Updating the database to link users and orders,
-see "Microservices API", 11.5.2 Restricting user access to their own resources.
+One should associate a user with its resource: use user's id.
+
+See "Microservices API", 11.5.1 Updating the database to link users and orders.
+See "Microservices API", 11.5.2 Restricting user access to their own resources.
