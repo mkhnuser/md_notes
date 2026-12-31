@@ -1,12 +1,6 @@
 # OAuth
 
-## Identification, authentication, authorization
-
-Identification is a claim of who you are,
-authentication is a proof of who you are,
-authorization is a knowledge of what you can do.
-
-## OAuth
+## Overview
 
 OAuth, which stands for open authorization, is an access delegation protocol.
 

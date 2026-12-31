@@ -1,6 +1,6 @@
 # Functional Programming
 
-## Functional Programming vs Object Oriented Programming
+## Functional Programming and Object Oriented Programming
 
 Functional programming does not have the concept of inheritance.
 
@@ -15,28 +15,27 @@ The absence of side effects makes a formal verification of your program much eas
 
 A function is a pure function if and only if:
 
-1. It has no side effects;
+1. It has no side effects.
 2. Its return values are identical for identical arguments.
 
-Naturally, it's easy to read, test, and write pure functions.
+## Advantages of pure functions
 
-## Memoization of Pure Functions
+* Pure functions are easy to read.
+* Pure functions are easy to test.
+* Pure functions can be safely memoized.
+* Pure functions can be easily parallelized.
 
-Pure functions can be safely memoized.
+## First Class Citizens
 
-## Parallelization of Pure Functions
+Function often are first class citizens: they can be passed as arguments and returned as values.
 
-Pure functions can be easily parallelized.
+## Higher Order Functions
 
-## First Class and Higher Order Functions
-
-Functions are oftentimes first-class citizens - they can be assigned to a variable.
 Higher order functions are functions which accept or return other functions.
 
 ## Referential Transparency
 
-A function invocation can be replaced with its value.
-If a function is not referentially transparent, we call it referentially opaque.
+A function is referentialy transparent if one can substitute its return value for its invocation.
 
 https://www.baeldung.com/cs/referential-transparency#referential-transparency
 

@@ -2,7 +2,7 @@
 
 ## How do you test with a database?
 
-Consider the usage of an in-memory sqlite database.
+Consider the usage of an in-memory sqlite database for tests.
 
 ## Hypothesized Testing
 

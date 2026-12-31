@@ -1,34 +1,31 @@
 # Debugging
 
-## Structured Logs
+## Structured Logging
 
 Always consider the usage of structured logging.
 
-## Debugging Utilities
-
-### Debugging
+## rr
 
 `rr` utility allows you to go up the execution thread.
 It's extremely similar to `gdb`.
 
-### Syscalls
+## Sys calls
 
 `strace` utility shows system calls which a process makes.
 `bpfstace` utility uses eBPF.
 `biolatency` utility shows disk access times.
 `opensnoop` utility shows every open call which made on your system.
 
-### Networking
+## Networking
 
 `tcpdump` utility allows one to analyze network traffic.
 `wireshark` utility allows one to analyze network traffic using GUI.
 
-### Sanitizers
+## Sanitizers
 
-Sanitizers allow one to automatically check their programs
-for common bugs.
+Sanitizers allow one to automatically check their programs for common bugs.
 
-### Valgrind
+## Valgrind
 
 Valgrind allows one to execute their program to see if it contains common bugs.
 

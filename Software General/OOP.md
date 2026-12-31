@@ -1,52 +1,36 @@
 # OOP
 
-## OOP vs Functional Programming
+## OOP and Functional Programming
 
-Instead of creating a stream of data in the case of Functional Programming,
-you change state of objects, which is complex to track and test,
-which is a drawback of Object Oriented Programming.
+Functional programming creates a stream of data.
+OOP relies on an object state, which is complex to track, test, and comprehend.
 
 ## Encapsulation
 
-Encapsulation might refer to:
+Encapsulation can refer to two concepts:
 
-* Bundling of data and methods;
+* Bundling of data and methods.
 * Restriction of direct access to some of object's attributes.
 
       The above concept also known as information hiding.
-      This allows one to preserve state invariance -
+      This allows one to preserve state invariance:
       an object won't end up in an inconsistent state.
+
+## Concrete Inheritance
+
+Deep concrete inheritance trees are error-prone:
+a change in the parent class creates an avalanche of changes for child classes.
+
+## Concrete Inheritance and Interfaces
+
+Since concrete inheritance has an avalanche property, interfaces should be preferred.
+
+## Polymorphism = Many Forms
+
+Suppose a function signature is given.
+A polymorphic function will be able to operate on different types of objects.
+To achieve polymorphism, a function uses different internal implementations for each type.
 
 ## Abstraction
 
 Abstraction exposes a simple interface to the complex internal state of an object.
-
-### Abstract Data Types
-
-ADTs allow you to hide the internal implementation of an data structure
-by declaring an interface.
-
-## Inheritance
-
-One might argue that inheritance trees should be wide, not deep,
-which allows one to comprehend the code easily.
-
-### Implementation Inheritance vs Interfaces
-
-In many cases one should prefer interfaces to concrete inheritance
-since changing the logic in the base class
-can cause side effects in children.
-
-### Inheritance vs Subtyping
-
-Subtyping can be used instead of inheritance.
-
-# TODO: Investigate this concept in-depth.
-
-## Polymorphism
-
-Polymorphism ~= many forms:
-the same function signature across multiple types,
-but different internal implementation.
-
-There are many types of polymorphism.

@@ -46,6 +46,16 @@ A JWT token payload contains two types of claims:
 
 See "Microservices API", 11.3.2 Understanding JWT claims.
 
+## JWT token payload sub reserved claim
+
+`sub` reserved claim identifies a subject which possesses a JWT token.
+Ideally, `sub` doesn't disclose any sensitive user information such as email.
+
+`sub` can be used to link resources to a user who owns them when you implement authorization.
+
+See "Microservices API", 11.5.1 Updating the database to link users and orders.
+See "Microservices API", 11.5.2 Restricting user access to their own resources.
+
 ## How do you validate a JWT token properly?
 
 1. Validate a token on each request.
@@ -58,13 +68,13 @@ See "Microservices API", 11.3.5 Validating JWTs.
 
 A flow for a cookie-based authentication:
 
-1. A user logs in successfully;
-2. You create a unique session ID which you are associating with a user;
+1. A user logs in successfully.
+2. You create a unique session id which you are associating with a user.
 
-    * You store user-related data in the DB against this session ID.
+       You store user-related data in a database against the session id.
 
-3. You store this session ID in a cookie;
-4. When a cookie expires, go to step 1.
+3. You store the session id in a cookie.
+4. When the cookie expires, request a user to log in again.
 
 ## JWT vs Cookie-based sessions
 
