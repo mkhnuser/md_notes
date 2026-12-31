@@ -104,11 +104,13 @@ Computer Networks.
 
 A Day Plan:
 
-* "Practical Cryptography in Python" book.
-* Build three most interesting JS projects.
+* "Practical Cryptography in Python" book.  -- Done.
+
+* Build three most interesting JS projects.  -- 1/3 Done.
 # TODO: Return to the text wrapping problem in a task tracker project.
 # TODO: Make tasks draggable.
 # TODO: Persist tasks in a local storage.
+
 * "Microservices in Python" book. -- Finish after Crypto book.
 * "Just use Postgres" book. -- Finish after Crypto book.
 
@@ -161,7 +163,10 @@ Tell them about module caching and a possibility of hot reloading.
 SQL: 10 опасных ошибок
 Пишем ванильный фронтенд: HTML, CSS, TypeScript, соединяем с бекендом
 
+Заметки, которые реально работают: .md
 Python vs JavaScript: сравниваем и выбираем, что учить
+OAuth
+
 Хеширование: пароли, SHA256, bcrypt, argon, соль
 Симметричное шифрование: AES, ключи, файлы
 Ассиметричное шифрование: RSA, PEM, схемы генерации ключей
